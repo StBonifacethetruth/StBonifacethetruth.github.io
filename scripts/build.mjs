@@ -25,6 +25,7 @@ const routes = [
   ["solar-car.html","Solar car"],
   ["aerospace.html","Aerospace"],
   ["enterprise.html","Enterprise"],
+  ["resume.html","Résumé"],
   ["contact.html","Contact"]
 ];
 const entries = await readdir(projectRoot,{withFileTypes:true});
@@ -96,6 +97,12 @@ const victoryPhotos = '<section class="victory-gallery" aria-labelledby="victory
 await save("enterprise.html","Enterprise",heading("PRODUCT DEVELOPMENT","Victory Thread Co.","A small custom clothing business I started in 2026.")+prose("<p>I design and produce clothing, work with suppliers, and handle pricing, product quality, and local partnerships. Running the business gives me practice balancing what a customer wants with what I can make consistently and affordably.</p>")+victoryPhotos);
 const includeResume = process.env.INCLUDE_PRIVATE_RESUME === "1";
 if (includeResume) await cp(join(root,"dist","Ashton_Kessler_UVA_Resume.docx"),join(output,"Ashton_Kessler_UVA_Resume.docx"));
+const resumeFilename = "Ashton_Kessler_UVA_Resume.docx";
+const resumeGitHub = upstream
+  ? fileUrl(resumeFilename)
+  : "https://github.com/StBonifacethetruth/StBonifacethetruth.github.io/blob/main/" + resumeFilename;
+await save("resume.html", "Résumé", heading("ASHTON KESSLER", "Résumé", "Mechanical engineering student at the University of Virginia.") +
+  prose("<p>" + anchor(resumeGitHub, "Ashton_Kessler_UVA_Resume.docx on GitHub") + "</p>"));
 await save("contact.html","Contact",heading("CONTACT","Get in touch","Engineering, research, and collaboration")+prose(`<p>${anchor("https://www.linkedin.com/in/ashton-kessler-94663b309","LinkedIn")}${includeResume ? " · " + anchor("mailto:ashton.p.kessler@gmail.com","Email") + " · " + anchor("Ashton_Kessler_UVA_Resume.docx","Download résumé"," download") : ""}</p>`));
 
 const cadFiles = model ? (await walk(model)).filter(file=>supported.has(extname(file).toLowerCase())) : [];
@@ -142,4 +149,4 @@ for (const [folder,destination] of folderLinks) {
   const items=files.map(file=>upstream?anchor(fileUrl(file),file.slice(folder.length+1)):escape(file.slice(folder.length+1)));
   await save(destination,folder,heading("REPOSITORY DIRECTORY",escape(folder),`${files.length} ${files.length===1?"file":"files"}`)+prose((upstream?`<p>${anchor(folderUrl(folder),"Open directory on GitHub")}</p>`:"")+fileList(items)));
 }
-console.log(`Built ${6 + folderLinks.filter(([folder])=>folder!==model).length} pages and indexed ${models.length} CAD files.`);
+console.log(`Built ${7 + folderLinks.filter(([folder])=>folder!==model).length} pages and indexed ${models.length} CAD files.`);
