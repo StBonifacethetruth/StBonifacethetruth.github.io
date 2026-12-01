@@ -99,10 +99,10 @@ const includeResume = process.env.INCLUDE_PRIVATE_RESUME === "1";
 if (includeResume) await cp(join(root,"dist","Ashton_Kessler_UVA_Resume.docx"),join(output,"Ashton_Kessler_UVA_Resume.docx"));
 const resumeFilename = "Ashton_Kessler_UVA_Resume.docx";
 const resumeGitHub = upstream
-  ? fileUrl(resumeFilename)
-  : "https://github.com/StBonifacethetruth/StBonifacethetruth.github.io/blob/main/" + resumeFilename;
+  ? "https://raw.githubusercontent.com/" + repository + "/" + encodeURIComponent(branch) + "/" + resumeFilename
+  : "https://raw.githubusercontent.com/StBonifacethetruth/StBonifacethetruth.github.io/main/" + resumeFilename;
 await save("resume.html", "Résumé", heading("ASHTON KESSLER", "Résumé", "Mechanical engineering student at the University of Virginia.") +
-  prose("<p>" + anchor(resumeGitHub, "Ashton_Kessler_UVA_Resume.docx on GitHub") + "</p>"));
+  prose("<p>" + anchor(resumeGitHub, "Download Ashton_Kessler_UVA_Resume.docx from GitHub") + "</p>"));
 await save("contact.html","Contact",heading("CONTACT","Get in touch","Engineering, research, and collaboration")+prose(`<p>${anchor("https://www.linkedin.com/in/ashton-kessler-94663b309","LinkedIn")}${includeResume ? " · " + anchor("mailto:ashton.p.kessler@gmail.com","Email") + " · " + anchor("Ashton_Kessler_UVA_Resume.docx","Download résumé"," download") : ""}</p>`));
 
 const cadFiles = model ? (await walk(model)).filter(file=>supported.has(extname(file).toLowerCase())) : [];
