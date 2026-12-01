@@ -44,3 +44,10 @@
 .solar-history{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;margin-top:1rem}
 .solar-credit{margin:1.1rem 0 2rem}
 @media(max-width:520px){.solar-history{grid-template-columns:1fr}.solar-photographs .solar-lead img{aspect-ratio:4/3}}
+.victory-gallery{margin-top:2.5rem}
+.victory-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(.85rem,3vw,2rem);margin-top:1rem}
+.victory-grid figure{margin:0}
+.victory-grid figure>a,.victory-grid img{display:block}
+.victory-grid img{width:100%;aspect-ratio:1;object-fit:contain;background:#ebeadf}
+.victory-grid figcaption{margin:.55rem 0}
+@media(max-width:560px){.victory-grid{grid-template-columns:1fr}}
