@@ -3,7 +3,7 @@ import { extname, join, parse } from "node:path";
 
 const supported = new Set([".avif", ".gif", ".jpeg", ".jpg", ".png", ".webp"]);
 
-export async function buildGallery(projectRoot, output, escape) {
+export async function buildGallery(projectRoot, output, escape, intro) {
   const folders = await readdir(projectRoot, { withFileTypes: true });
   const collection = folders.find(entry => entry.isDirectory() && entry.name.trim().toLowerCase() === "pictures for website");
   if (!collection) return "";
@@ -37,10 +37,10 @@ export async function buildGallery(projectRoot, output, escape) {
     '<li><a href="' + url + '" aria-label="View ' + title + '" data-image="' + title + '"' +
     (index === 0 ? ' aria-current="true"' : '') + '><img loading="lazy" src="' + url + '" alt=""></a></li>'
   ).join("");
-  return '<section id="photographs" class="gallery" data-gallery aria-labelledby="gallery-title">' +
-    '<div class="gallery-head"><h2 id="gallery-title">Photo archive</h2><div class="gallery-controls">' +
-    '<button type="button" data-step="-1" hidden>Previous</button><button type="button" data-step="1" hidden>Next</button></div></div>' +
+  return '<section id="photographs" class="gallery" data-gallery aria-label="Homepage slideshow">' +
     '<a class="gallery-stage" data-original href="' + first.url + '" aria-label="Open the full-size picture"><img data-photo fetchpriority="high" src="' + first.url + '" alt="' + first.title + '"></a>' +
-    '<div class="gallery-caption" aria-live="polite"><p data-caption>' + first.title + '</p><span data-count>1 / ' + slides.length + '</span></div>' +
-    '<ul class="gallery-strip" aria-label="Choose a photograph">' + strip + '</ul></section><script src="gallery.js" defer></script>';
+    '<div class="hero-intro">' + intro + '</div><div class="gallery-panel">' +
+    '<div class="gallery-caption"><div class="gallery-information"><p data-caption>' + first.title + '</p><span data-count>1 / ' + slides.length + '</span></div>' +
+    '<div class="gallery-controls"><button type="button" data-step="-1" hidden>Previous</button><button type="button" data-play hidden>Pause motion</button><button type="button" data-step="1" hidden>Next</button></div></div>' +
+    '<ul class="gallery-strip" aria-label="Choose a photograph">' + strip + '</ul></div></section><script src="gallery.js" defer></script>';
 }

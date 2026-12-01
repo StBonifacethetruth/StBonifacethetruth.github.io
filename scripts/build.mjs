@@ -25,8 +25,7 @@ const routes = [
   ["solar-car.html","Solar car"],
   ["aerospace.html","Aerospace"],
   ["enterprise.html","Enterprise"],
-  ["contact.html","Contact"],
-  ["files.html","Repository"]
+  ["contact.html","Contact"]
 ];
 const entries = await readdir(projectRoot,{withFileTypes:true});
 const folders = entries.filter(entry => entry.isDirectory() && !entry.name.startsWith(".") && !skip.has(entry.name) && entry.name.trim().toLowerCase() !== "pictures for website").map(entry=>entry.name).sort((a,b)=>a.localeCompare(b));
@@ -40,13 +39,12 @@ function page(path, title, body, scripts = "") {
   const navigation = [...routes.slice(1), ...directoryRoutes].map(([href,label])=>anchor(href,label,href===path?' aria-current="page"':"")).join("");
   return `<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Ashton Kessler’s mechanical engineering portfolio."><title>${escape(title)} · Ashton Kessler</title><link rel="stylesheet" href="style.css">${scripts}</head>
-<body><a class="skip" href="#main">Skip to content</a><header><a class="brand" href="index.html">Ashton Kessler</a><nav aria-label="Site navigation">${navigation}</nav></header><main id="main">${body}</main><footer>The Engineering Frontier · University of Virginia</footer></body></html>`;
+<body class="${path === "index.html" && body.includes("data-gallery") ? "home-page" : path === "models.html" ? "models-page" : ""}"><a class="skip" href="#main">Skip to content</a><header><a class="brand" href="index.html">Ashton Kessler</a><nav aria-label="Site navigation">${navigation}</nav></header><main id="main">${body}</main><footer>The Engineering Frontier · University of Virginia</footer></body></html>`;
 }
 
 const heading = (caption,title,summary) => `<div class="intro"><div><p class="eyebrow">${caption}</p><h1>${title}</h1></div><p>${summary}</p></div>`;
 const prose = html => `<div class="content">${html}</div>`;
 const folderLinks = folders.map(folder=>[folder,folder===model?"models.html":directoryRoutes.find(route=>route[1]===folder)[0]]);
-const listFolders = folderLinks.length ? `<ul class="folder-grid">${folderLinks.map(([name,href])=>`<li>${anchor(href,name)}</li>`).join("")}</ul>` : "<p>Repository folders will appear here when the site is built with the project checkout.</p>";
 
 async function walk(folder) {
   const items = await readdir(join(projectRoot,folder),{withFileTypes:true});
@@ -61,8 +59,9 @@ await mkdir(output,{recursive:true});
 for(const file of ["style.css","gallery.js","viewer.js"]) await cp(join(root,"site",file),join(output,file));
 const save = (path,title,html,scripts) => writeFile(join(output,path),page(path,title,html,scripts));
 await writeFile(join(output,".nojekyll"),"");
-const gallery = await buildGallery(projectRoot, output, escape);
-await save("index.html","Home",heading("MECHANICAL ENGINEERING · UVA","Ashton<br>Kessler","I study mechanical engineering at the University of Virginia. This portfolio collects my CAD work, composite fabrication, and aerospace projects.") + gallery);
+const homeIntro = heading("MECHANICAL ENGINEERING · UVA","Ashton<br>Kessler","I study mechanical engineering at the University of Virginia. This portfolio collects my CAD work, composite fabrication, and aerospace projects.");
+const gallery = await buildGallery(projectRoot, output, escape, homeIntro);
+await save("index.html", "Home", gallery || homeIntro);
 await save("solar-car.html","Solar car",heading("DESIGN &amp; FABRICATION","UVA Solar Car","Aerobodies and Composites Team")+prose("<p>I model parts in Onshape and help turn those designs into physical prototypes. In the shop, I work on carbon-fiber wet layups, adhesive bonding, repairs, and assembly.</p><p>The team has given me a chance to see how CAD decisions carry through to the layup and the finished part.</p>"));
 async function copyAerospaceAsset(source, name) {
   const directory = join(output, "vasts");
@@ -88,7 +87,6 @@ await save("enterprise.html","Enterprise",heading("PRODUCT DEVELOPMENT","Victory
 const includeResume = process.env.INCLUDE_PRIVATE_RESUME === "1";
 if (includeResume) await cp(join(root,"dist","Ashton_Kessler_UVA_Resume.docx"),join(output,"Ashton_Kessler_UVA_Resume.docx"));
 await save("contact.html","Contact",heading("CONTACT","Get in touch","Engineering, research, and collaboration")+prose(`<p>${anchor("https://www.linkedin.com/in/ashton-kessler-94663b309","LinkedIn")}${includeResume ? " · " + anchor("mailto:ashton.p.kessler@gmail.com","Email") + " · " + anchor("Ashton_Kessler_UVA_Resume.docx","Download résumé"," download") : ""}</p>`));
-await save("files.html","Repository",heading("PROJECT FILES","Repository","Browse project folders and open their source files on GitHub.")+prose((upstream?`<p>${anchor(upstream,"Open source repository")}</p>`:"")+listFolders));
 
 const cadFiles = model ? (await walk(model)).filter(file=>supported.has(extname(file).toLowerCase())) : [];
 const models = [];
@@ -124,9 +122,9 @@ for (const file of cadFiles) {
   models.push({file, url:copy?url:"", previewUrl, previewFormat});
 }
 const previews = models.filter(item=>item.previewUrl);
-const viewer = previews.length ? `<section class="viewer"><label for="model-choice">Preview a mesh</label> <select id="model-choice">${previews.map(item=>`<option value="${escape(item.previewUrl)}" data-format="${escape(item.previewFormat)}">${escape(item.file)}</option>`).join("")}</select><canvas tabindex="0" aria-label="3D mesh preview. Drag, or use the arrow keys to rotate."></canvas><button type="button" data-reset>Reset view</button><p data-view-status role="status">Drag the model or use the arrow keys to rotate.</p></section>` : "";
+const viewer = previews.length ? `<section class="viewer" aria-label="Interactive model viewer"><div class="viewer-toolbar"><label for="model-choice">Preview a mesh</label> <select id="model-choice">${previews.map(item=>`<option value="${escape(item.previewUrl)}" data-format="${escape(item.previewFormat)}">${escape(item.file)}</option>`).join("")}</select><button type="button" data-reset>Reset view</button></div><canvas tabindex="0" aria-label="3D mesh preview. Drag, or use the arrow keys to rotate."></canvas><p data-view-status role="status">Drag the model or use the arrow keys to rotate.</p></section>` : "";
 const listing = models.length ? fileList(models.map(item=>`${escape(item.file)} ${item.url?anchor(item.url,"Download"," download"):""} ${upstream?anchor(fileUrl(item.file),"View on GitHub"):""}`)) : "<p>CAD files will appear here when a Model directory is present in the project checkout.</p>";
-await save("models.html","Models",heading("CAD LIBRARY","Models","Browse CAD source files. STEP, 3MF, STL, and OBJ meshes can be rotated in the browser when available.")+prose(viewer+listing+(model&&upstream?`<p>${anchor(folderUrl(model),"Open the Model directory on GitHub")}</p>`:"")),previews.length?'<script src="viewer.js" defer></script>':"");
+await save("models.html","Models",heading("CAD LIBRARY","Models","Browse CAD source files. STEP, 3MF, STL, and OBJ meshes can be rotated in the browser when available.")+viewer+prose(listing+(model&&upstream?`<p>${anchor(folderUrl(model),"Open the Model directory on GitHub")}</p>`:"")),previews.length?'<script src="viewer.js" defer></script>':"");
 
 for (const [folder,destination] of folderLinks) {
   if(folder===model) continue;
@@ -134,4 +132,4 @@ for (const [folder,destination] of folderLinks) {
   const items=files.map(file=>upstream?anchor(fileUrl(file),file.slice(folder.length+1)):escape(file.slice(folder.length+1)));
   await save(destination,folder,heading("REPOSITORY DIRECTORY",escape(folder),`${files.length} ${files.length===1?"file":"files"}`)+prose((upstream?`<p>${anchor(folderUrl(folder),"Open directory on GitHub")}</p>`:"")+fileList(items)));
 }
-console.log(`Built ${7 + folderLinks.filter(([folder])=>folder!==model).length} pages and indexed ${models.length} CAD files.`);
+console.log(`Built ${6 + folderLinks.filter(([folder])=>folder!==model).length} pages and indexed ${models.length} CAD files.`);
