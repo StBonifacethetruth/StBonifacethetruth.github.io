@@ -63,7 +63,7 @@ await writeFile(join(output,".nojekyll"),"");
 const gallery = await buildGallery(projectRoot, output, escape);
 await save("index.html","Home",heading("MECHANICAL ENGINEERING · UVA","Ashton<br>Kessler","I study mechanical engineering at the University of Virginia. This portfolio collects my CAD work, composite fabrication, and aerospace projects.") + gallery);
 await save("solar-car.html","Solar car",heading("DESIGN &amp; FABRICATION","UVA Solar Car","Aerobodies and Composites Team")+prose("<p>I model parts in Onshape and help turn those designs into physical prototypes. In the shop, I work on carbon-fiber wet layups, adhesive bonding, repairs, and assembly.</p><p>The team has given me a chance to see how CAD decisions carry through to the layup and the finished part.</p>"));
-async function copyVastsAsset(source, name) {
+async function copyAerospaceAsset(source, name) {
   const directory = join(output, "vasts");
   await mkdir(directory, { recursive: true });
   try {
@@ -74,11 +74,15 @@ async function copyVastsAsset(source, name) {
     return false;
   }
 }
-const vastsPaper = await copyVastsAsset("Papers/A.Kessler_VASTS2025_FinalProject.docx", "A.Kessler_VASTS2025_FinalProject.docx")
+const vastsPaper = await copyAerospaceAsset("Papers/A.Kessler_VASTS2025_FinalProject.docx", "A.Kessler_VASTS2025_FinalProject.docx")
   ? '<p><a href="vasts/A.Kessler_VASTS2025_FinalProject.docx" download>Download my VASTS final project (Word)</a></p>' : "";
-const vastsGraphic = await copyVastsAsset("Model/Design Graphic/Shackletongraphic.png", "Shackletongraphic.png")
+const vastsGraphic = await copyAerospaceAsset("Model/Design Graphic/Shackletongraphic.png", "Shackletongraphic.png")
   ? '<figure class="vasts-graphic"><a href="vasts/Shackletongraphic.png"><img src="vasts/Shackletongraphic.png" alt="Hand-drawn plans for a lunar base at Shackleton Crater" loading="lazy"></a><figcaption>Shackleton Crater lunar base concept. Select the drawing to see it full size.</figcaption></figure>' : "";
-await save("aerospace.html","Aerospace",heading("MISSION DESIGN","Aerospace","NASA L’SPACE and Virginia Aerospace Science and Technology Scholars")+prose("<section><h2>NASA L’SPACE</h2><p>In the Proposal Writing and Evaluation Experience Academy, I worked with an interdisciplinary team on a proposal exploring Whipple shield technology.</p></section><section id=\"vasts\"><h2>VASTS</h2><p>I completed coursework in mission design, rocketry, technical writing, and graphic design, followed by a summer academy at Christopher Newport University and NASA Langley.</p>" + vastsPaper + vastsGraphic + "</section>"));
+const lspaceLogo = await copyAerospaceAsset("Experience/LSPACE_LOGO.png", "LSPACE_LOGO.png")
+  ? '<img class="program-logo" src="vasts/LSPACE_LOGO.png" alt="">' : "";
+const vastsLogo = await copyAerospaceAsset("Experience/VASTS_LOGO.jpg", "VASTS_LOGO.jpg")
+  ? '<img class="program-logo" src="vasts/VASTS_LOGO.jpg" alt="">' : "";
+await save("aerospace.html","Aerospace",heading("MISSION DESIGN","Aerospace","NASA L’SPACE and Virginia Aerospace Science and Technology Scholars")+prose("<section><div class=\"program-heading\">" + lspaceLogo + "<h2>NASA L’SPACE</h2></div><p>In the Proposal Writing and Evaluation Experience Academy, I worked with an interdisciplinary team on a proposal exploring Whipple shield technology.</p></section><section id=\"vasts\"><div class=\"program-heading\">" + vastsLogo + "<h2>VASTS</h2></div><p>I completed coursework in mission design, rocketry, technical writing, and graphic design, followed by a summer academy at Christopher Newport University and NASA Langley.</p>" + vastsPaper + vastsGraphic + "</section>"));
 await save("enterprise.html","Enterprise",heading("PRODUCT DEVELOPMENT","Victory Thread Co.","A small custom clothing business I started in 2026.")+prose("<p>I design and produce clothing, work with suppliers, and handle pricing, product quality, and local partnerships. Running the business gives me practice balancing what a customer wants with what I can make consistently and affordably.</p>"));
 const includeResume = process.env.INCLUDE_PRIVATE_RESUME === "1";
 if (includeResume) await cp(join(root,"dist","Ashton_Kessler_UVA_Resume.docx"),join(output,"Ashton_Kessler_UVA_Resume.docx"));
