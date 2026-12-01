@@ -62,7 +62,12 @@ await writeFile(join(output,".nojekyll"),"");
 const homeIntro = heading("MECHANICAL ENGINEERING · UVA","Ashton<br>Kessler","I study mechanical engineering at the University of Virginia. This portfolio collects my CAD work, composite fabrication, and aerospace projects.");
 const gallery = await buildGallery(projectRoot, output, escape, homeIntro);
 await save("index.html", "Home", gallery || homeIntro);
-await save("solar-car.html","Solar car",heading("DESIGN &amp; FABRICATION","UVA Solar Car","Aerobodies and Composites Team")+prose("<p>I model parts in Onshape and help turn those designs into physical prototypes. In the shop, I work on carbon-fiber wet layups, adhesive bonding, repairs, and assembly.</p><p>The team has given me a chance to see how CAD decisions carry through to the layup and the finished part.</p>"));
+const solarPhotos = '<div class="solar-photographs">' +
+  '<figure class="solar-lead"><img src="https://images.squarespace-cdn.com/content/v1/68b47fa9eb963138b8984ace/555ea3c5-3881-438f-a3ab-855ed5a6046b/54630556597_2371395800_o.jpg?format=1500w" alt="The Rivanna 3 solar car" fetchpriority="high"><figcaption>Rivanna 3</figcaption></figure>' +
+  '<div class="solar-history"><figure><img src="https://images.squarespace-cdn.com/content/v1/68b47fa9eb963138b8984ace/ed88838f-b66d-4f4f-aebf-e2c7e0d6f3a5/Rivanna%2B2?format=750w" alt="The Rivanna 2 solar car" loading="lazy"><figcaption>Rivanna 2</figcaption></figure>' +
+  '<figure><img src="https://images.squarespace-cdn.com/content/v1/68b47fa9eb963138b8984ace/2aa77bf4-5a51-4175-bf1e-dd24b81a82e2/Rivanna%2B1?format=750w" alt="The Rivanna 1 solar car" loading="lazy"><figcaption>Rivanna 1</figcaption></figure></div>' +
+  '<p class="solar-credit">Photos from <a href="https://solarcaratuva.com/cars-1">Solar Car at UVA’s vehicle archive</a>.</p></div>';
+await save("solar-car.html","Solar car",heading("DESIGN &amp; FABRICATION","UVA Solar Car","Aerobodies and Composites Team")+solarPhotos+prose("<p>I model parts in Onshape and help turn those designs into physical prototypes. In the shop, I work on carbon-fiber wet layups, adhesive bonding, repairs, and assembly.</p><p>The team has given me a chance to see how CAD decisions carry through to the layup and the finished part.</p>"));
 async function copyAerospaceAsset(source, name) {
   const directory = join(output, "vasts");
   await mkdir(directory, { recursive: true });
