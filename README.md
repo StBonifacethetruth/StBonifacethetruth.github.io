@@ -12,4 +12,6 @@ In GitHub, select **Settings → Pages → Build and deployment → GitHub Actio
 
 For local builds that include repository links, set `PORTFOLIO_REPOSITORY=StBonifacethetruth/StBonifacethetruth.github.io`.
 
-Add CAD under `Model/`. Additional top-level project folders automatically receive their own page and machine control.
+Add CAD under `Model/`. Additional top-level project folders automatically receive their own page.
+
+Add the homepage gallery images to `Pictures for Website/`. The build includes JPEG, PNG, WebP, AVIF, and GIF files, including nested folders. Use descriptive filenames for the gallery captions.
