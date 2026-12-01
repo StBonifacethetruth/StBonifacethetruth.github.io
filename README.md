@@ -1,10 +1,10 @@
-﻿# The Engineering Frontier
+# The Engineering Frontier
 
 Ashton Kessler’s mechanical engineering portfolio. The site builds from the files already in this repository.
 
 ## Preview
 
-Run `node scripts/build.mjs` with Node.js 24, then serve `_site/` with a static HTTP server. The Models page provides original CAD downloads and in-browser previews for supported 3MF, STL, and OBJ meshes. The Experience, Hobbies, and Papers pages link to this repository’s source files.
+With Node.js 24, run `npm ci --ignore-scripts` and then `node scripts/build.mjs`, then serve `_site/` with a static HTTP server. The Models page provides original CAD downloads and in-browser previews for supported STEP, 3MF, STL, and OBJ meshes. The Papers page link to this repository’s source files.
 
 ## Deploy
 

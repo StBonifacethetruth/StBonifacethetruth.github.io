@@ -1,3 +1,4 @@
+import { buildStepPreview } from "./step-preview.mjs";
 import { buildGallery } from "./gallery.mjs";
 import { cp, mkdir, readdir, stat, writeFile } from "node:fs/promises";
 import { basename, dirname, extname, join, resolve } from "node:path";
@@ -9,7 +10,7 @@ const output = resolve(process.argv[2] || join(root, "_site"));
 const repository = process.env.PORTFOLIO_REPOSITORY || process.env.GITHUB_REPOSITORY || "";
 const branch = process.env.GITHUB_REF_NAME || "main";
 const upstream = /^[\w.-]+\/[\w.-]+$/.test(repository) ? "https://github.com/" + repository : "";
-const skip = new Set(["node_modules", "site", "scripts", "dist", "_site", basename(output)]);
+const skip = new Set(["Experience", "Hobbies", "node_modules", "site", "scripts", "dist", "_site", basename(output)]);
 const supported = new Set([".stl", ".obj", ".step", ".stp", ".iges", ".igs", ".sldprt", ".sldasm", ".slddrw", ".f3d", ".f3z", ".3mf", ".dxf", ".dwg", ".gltf", ".glb", ".x_t", ".x_b", ".ply", ".ipt", ".iam"]);
 const browserFormats = new Set([".stl", ".obj", ".3mf"]);
 const escape = value => String(value).replace(/[&<>"']/g, char => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[char]);
@@ -109,12 +110,23 @@ for (const file of cadFiles) {
     await mkdir(dirname(destination),{recursive:true});
     await cp(join(projectRoot,file),destination);
   }
-  models.push({file,extension,url:copy?url:"",preview:copy && size<=15*1024*1024 && browserFormats.has(extension)});
+  let previewUrl = copy && size <= 15 * 1024 * 1024 && browserFormats.has(extension) ? url : "";
+  let previewFormat = extension;
+  if (copy && (extension === ".step" || extension === ".stp")) {
+    const decodedPreview = "cad/" + file + ".stl";
+    if (await buildStepPreview(join(projectRoot, file), join(output, decodedPreview))) {
+      previewUrl = urlPath(decodedPreview);
+      previewFormat = ".stl";
+    } else {
+      console.warn("Unable to generate a STEP preview for " + file);
+    }
+  }
+  models.push({file, url:copy?url:"", previewUrl, previewFormat});
 }
-const previews = models.filter(item=>item.preview);
-const viewer = previews.length ? `<section class="viewer"><label for="model-choice">Preview a mesh</label> <select id="model-choice">${previews.map(item=>`<option value="${escape(item.url)}" data-format="${escape(item.extension)}">${escape(item.file)}</option>`).join("")}</select><canvas tabindex="0" aria-label="3D mesh preview. Drag, or use the arrow keys to rotate."></canvas><button type="button" data-reset>Reset view</button><p data-view-status role="status">Drag the model or use the arrow keys to rotate.</p></section>` : "";
+const previews = models.filter(item=>item.previewUrl);
+const viewer = previews.length ? `<section class="viewer"><label for="model-choice">Preview a mesh</label> <select id="model-choice">${previews.map(item=>`<option value="${escape(item.previewUrl)}" data-format="${escape(item.previewFormat)}">${escape(item.file)}</option>`).join("")}</select><canvas tabindex="0" aria-label="3D mesh preview. Drag, or use the arrow keys to rotate."></canvas><button type="button" data-reset>Reset view</button><p data-view-status role="status">Drag the model or use the arrow keys to rotate.</p></section>` : "";
 const listing = models.length ? fileList(models.map(item=>`${escape(item.file)} ${item.url?anchor(item.url,"Download"," download"):""} ${upstream?anchor(fileUrl(item.file),"View on GitHub"):""}`)) : "<p>CAD files will appear here when a Model directory is present in the project checkout.</p>";
-await save("models.html","Models",heading("CAD LIBRARY","Models","Browse CAD source files. 3MF, STL, and OBJ meshes can be rotated in the browser when available.")+prose(viewer+listing+(model&&upstream?`<p>${anchor(folderUrl(model),"Open the Model directory on GitHub")}</p>`:"")),previews.length?'<script src="viewer.js" defer></script>':"");
+await save("models.html","Models",heading("CAD LIBRARY","Models","Browse CAD source files. STEP, 3MF, STL, and OBJ meshes can be rotated in the browser when available.")+prose(viewer+listing+(model&&upstream?`<p>${anchor(folderUrl(model),"Open the Model directory on GitHub")}</p>`:"")),previews.length?'<script src="viewer.js" defer></script>':"");
 
 for (const [folder,destination] of folderLinks) {
   if(folder===model) continue;
