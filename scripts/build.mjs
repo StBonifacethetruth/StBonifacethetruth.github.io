@@ -1,3 +1,4 @@
+import { landerGraphic, solarSystem } from "./orbital.mjs";
 import { buildStepPreview } from "./step-preview.mjs";
 import { buildGallery } from "./gallery.mjs";
 import { cp, mkdir, readdir, stat, writeFile } from "node:fs/promises";
@@ -57,16 +58,15 @@ async function walk(folder) {
 }
 
 await mkdir(output,{recursive:true});
-for(const file of ["style.css","gallery.js","viewer.js"]) await cp(join(root,"site",file),join(output,file));
+for(const file of ["style.css","gallery.js","viewer.js","orbital.js"]) await cp(join(root,"site",file),join(output,file));
 const save = (path,title,html,scripts) => writeFile(join(output,path),page(path,title,html,scripts));
+await cp(join(root, "site", "orbital"), join(output, "orbital"), { recursive: true });
 await writeFile(join(output,".nojekyll"),"");
 const homeIntro = heading("MECHANICAL ENGINEERING · UVA","Ashton<br>Kessler","I study mechanical engineering at the University of Virginia. This portfolio collects my CAD work, composite fabrication, and aerospace projects.");
-const gallery = await buildGallery(projectRoot, output, escape, homeIntro);
-await save("index.html", "Home", gallery || homeIntro);
+const gallery = await buildGallery(projectRoot, output, escape, homeIntro, landerGraphic);
+await save("index.html", "Home", (gallery || homeIntro) + solarSystem);
 const solarPhotos = '<div class="solar-photographs">' +
   '<figure class="solar-lead"><img src="https://images.squarespace-cdn.com/content/v1/68b47fa9eb963138b8984ace/555ea3c5-3881-438f-a3ab-855ed5a6046b/54630556597_2371395800_o.jpg?format=1500w" alt="The Rivanna 3 solar car" fetchpriority="high"><figcaption>Rivanna 3</figcaption></figure>' +
-  '<div class="solar-history"><figure><img src="https://images.squarespace-cdn.com/content/v1/68b47fa9eb963138b8984ace/ed88838f-b66d-4f4f-aebf-e2c7e0d6f3a5/Rivanna%2B2?format=750w" alt="The Rivanna 2 solar car" loading="lazy"><figcaption>Rivanna 2</figcaption></figure>' +
-  '<figure><img src="https://images.squarespace-cdn.com/content/v1/68b47fa9eb963138b8984ace/2aa77bf4-5a51-4175-bf1e-dd24b81a82e2/Rivanna%2B1?format=750w" alt="The Rivanna 1 solar car" loading="lazy"><figcaption>Rivanna 1</figcaption></figure></div>' +
   '<p class="solar-credit">Photos from <a href="https://solarcaratuva.com/cars-1">Solar Car at UVA’s vehicle archive</a>.</p></div>';
 await save("solar-car.html","Solar car",heading("DESIGN &amp; FABRICATION","UVA Solar Car","Aerobodies and Composites Team")+solarPhotos+prose("<p>I model parts in Onshape and help turn those designs into physical prototypes. In the shop, I work on carbon-fiber wet layups, adhesive bonding, repairs, and assembly.</p><p>The team has given me a chance to see how CAD decisions carry through to the layup and the finished part.</p>"));
 async function copyAerospaceAsset(source, name) {
@@ -88,7 +88,9 @@ const lspaceLogo = await copyAerospaceAsset("Experience/LSPACE_LOGO.png", "LSPAC
   ? '<img class="program-logo" src="vasts/LSPACE_LOGO.png" alt="">' : "";
 const vastsLogo = await copyAerospaceAsset("Experience/VASTS_LOGO.jpg", "VASTS_LOGO.jpg")
   ? '<img class="program-logo" src="vasts/VASTS_LOGO.jpg" alt="">' : "";
-await save("aerospace.html","Aerospace",heading("MISSION DESIGN","Aerospace","NASA L’SPACE and Virginia Aerospace Science and Technology Scholars")+prose("<section><div class=\"program-heading\">" + lspaceLogo + "<h2>NASA L’SPACE</h2></div><p>In the Proposal Writing and Evaluation Experience Academy, I worked with an interdisciplinary team on a proposal exploring Whipple shield technology.</p></section><section id=\"vasts\"><div class=\"program-heading\">" + vastsLogo + "<h2>VASTS</h2></div><p>I completed coursework in mission design, rocketry, technical writing, and graphic design, followed by a summer academy at Christopher Newport University and NASA Langley.</p>" + vastsPaper + vastsGraphic + "</section>"));
+const lspacePhoto = '<figure class="program-photo"><a href="https://www.lspace.asu.edu/"><img loading="lazy" src="https://static.wixstatic.com/media/39ff4a_99493d54a9fb4e93a13fbd2b56a44d4c~mv2.jpg" alt="Lunar imagery from the L’SPACE Academy website"></a><figcaption>Image from <a href="https://www.lspace.asu.edu/">L’SPACE Academy</a>.</figcaption></figure>';
+const vastsPhoto = '<figure class="program-photo"><a href="https://vsgc.odu.edu/vasts/"><img loading="lazy" src="https://vsgc.odu.edu/wp-content/uploads/2026/08/Screenshot-2026-08-14-143832.jpg" alt="VASTS Summer Academy program photograph"></a><figcaption>Summer Academy imagery from the <a href="https://vsgc.odu.edu/vasts/">Virginia Space Grant Consortium</a>.</figcaption></figure>';
+await save("aerospace.html","Aerospace",heading("MISSION DESIGN","Aerospace","NASA L’SPACE and Virginia Aerospace Science and Technology Scholars")+prose("<section><div class=\"program-heading\">" + lspaceLogo + "<h2>NASA L’SPACE</h2></div><p>In the Proposal Writing and Evaluation Experience Academy, I worked with an interdisciplinary team on a proposal exploring Whipple shield technology.</p>" + lspacePhoto + "</section><section id=\"vasts\"><div class=\"program-heading\">" + vastsLogo + "<h2>VASTS</h2></div><p>I completed coursework in mission design, rocketry, technical writing, and graphic design, followed by a summer academy at Christopher Newport University and NASA Langley.</p>" + vastsPhoto + vastsPaper + vastsGraphic + "</section>"));
 await cp(join(root, "site", "victory-thread"), join(output, "victory-thread"), { recursive: true });
 const victoryPhotos = '<section class="victory-gallery" aria-labelledby="victory-photos"><h2 id="victory-photos">Poster designs</h2><div class="victory-grid">' +
   '<figure><a href="https://www.instagram.com/p/DV9ja7QCQ5v/"><img src="victory-thread/yorktown-monument.jpg" alt="Yorktown monument poster from Victory Thread Co."></a><figcaption><a href="https://www.instagram.com/p/DV9ja7QCQ5v/">Yorktown monument poster</a></figcaption></figure>' +
