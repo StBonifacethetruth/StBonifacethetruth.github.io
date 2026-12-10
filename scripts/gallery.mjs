@@ -34,7 +34,7 @@ export async function buildGallery(projectRoot, output, escape, intro, lander) {
 
   const [first] = slides;
   const strip = slides.map(({ url, title }, index) =>
-    '<li><button type="button" data-src="' + url + '" aria-label="View ' + title + '" data-image="' + title + '"' + (index >= files.length - 3 && files.length >= 5 ? ' data-fit="contain"' : '') + '' +
+    '<li><button type="button" data-src="' + url + '" aria-label="View ' + title + '" data-image="' + title + '"' +
     (index === 0 ? ' aria-current="true"' : '') + '><img loading="lazy" src="' + url + '" alt=""></button></li>'
   ).join("");
   return '<section id="photographs" class="gallery" data-gallery aria-label="Homepage slideshow">' +

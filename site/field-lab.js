@@ -17,3 +17,22 @@ for (const part of board.querySelectorAll(".board-part")) {
   part.addEventListener("focus", () => showPart(part));
   part.addEventListener("click", () => showPart(part));
 }
+
+const turntable = board.closest(".board-turntable");
+const rotation = document.querySelector("[data-board-motion]");
+const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+let rotationRequested = true;
+
+function updateRotation() {
+  const spinning = rotationRequested && !reduced.matches;
+  turntable.dataset.spinning = String(spinning);
+  rotation.hidden = reduced.matches;
+  rotation.textContent = spinning ? "Pause rotation" : "Resume rotation";
+}
+
+rotation.addEventListener("click", () => {
+  rotationRequested = !rotationRequested;
+  updateRotation();
+});
+reduced.addEventListener("change", updateRotation);
+updateRotation();

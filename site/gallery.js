@@ -17,7 +17,7 @@ function restartPan() {
   pan?.cancel();
   if (!playing || reducedMotion.matches || document.hidden) return;
   pan = photo.animate(
-    [{ transform: "scale(1)" }, { transform: photo.dataset.fit ? "scale(1.025)" : "scale(1.09) translate(-1%, -1%)" }],
+    [{ transform: "scale(1)" }, { transform: "scale(1.09) translate(-1%, -1%)" }],
     { duration: interval, fill: "forwards", easing: "linear" }
   );
 }
@@ -37,7 +37,6 @@ async function show(index) {
     const next = new Image();
     next.src = slide.dataset.src;
     next.alt = slide.dataset.image;
-    if (slide.dataset.fit) next.dataset.fit = slide.dataset.fit;
     try { await next.decode(); } catch { if (token === requested) schedule(); return; }
     if (token !== requested) return;
     const previous = photo;
@@ -46,9 +45,8 @@ async function show(index) {
     previous.removeAttribute("data-photo");
     previous.setAttribute("aria-hidden", "true");
     stage.append(next);
-    stage.style.setProperty("--slide-backdrop", slide.dataset.fit ? "url(" + JSON.stringify(slide.dataset.src) + ")" : "none");
     if (playing && !reducedMotion.matches && !document.hidden) {
-      next.animate([{ opacity: 0, translate: "0 14%" }, { opacity: 1, translate: "0 0" }], { duration: 780, easing: "cubic-bezier(.22,.7,.22,1)" }).finished
+      next.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 780, easing: "cubic-bezier(.22,.7,.22,1)" }).finished
         .then(() => previous.remove(), () => previous.remove());
     } else {
       previous.remove();

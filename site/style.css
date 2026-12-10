@@ -55,8 +55,6 @@
 body{font-family:"IBM Plex Sans",system-ui,sans-serif}
 h1,h2{font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-weight:600;letter-spacing:-.025em}
 .hero-intro h1{font-weight:700}
-.gallery-stage::before{content:"";position:absolute;inset:-28px;background:#1a191d var(--slide-backdrop,none) center/cover no-repeat;filter:blur(28px) brightness(.55)}
-.gallery-stage img[data-fit="contain"]{object-fit:contain;box-sizing:border-box;padding:clamp(4rem,9vh,7rem) 5vw}
 .lander-art{position:absolute;right:clamp(1rem,7vw,8rem);top:clamp(6.5rem,18vh,13rem);width:min(31vw,410px);pointer-events:none;filter:drop-shadow(0 15px 20px #0009)}
 .program-photo{margin:1.25rem 0 1.5rem}
 .program-photo img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;background:#26372d}
@@ -81,7 +79,6 @@ h1,h2{font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-weight:600;l
 .field-lab-inner{max-width:1200px;margin:auto}
 .board-layout{display:grid;grid-template-columns:minmax(0,2fr) minmax(230px,1fr);gap:clamp(1rem,4vw,3rem);align-items:center}
 .arduino-board{position:relative;isolation:isolate;border-radius:1rem;box-shadow:0 18px 32px #14282426}
-.arduino-board svg{width:100%;height:auto;display:block}
 .board-part{position:absolute;border:1px solid transparent;border-radius:3px;background:transparent;cursor:pointer;padding:0}
 .board-part:hover,.board-part.active,.board-part:focus-visible{background:#f4c57540;border-color:#ffd48e;outline:2px solid #291f0e;outline-offset:1px}
 .board-readout{min-height:9rem;border-left:3px solid #287568;padding-left:1rem}
@@ -89,10 +86,19 @@ h1,h2{font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-weight:600;l
 .planetary-atlas{background:#dce3df}
 .atlas-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(1rem,4vw,3rem)}
 .atlas-grid article{background:#f6f3ea;padding:clamp(.85rem,2.5vw,1.5rem);border:1px solid #bec9be}
-.atlas-grid img{display:block;width:100%;aspect-ratio:16/9;object-fit:contain;background:#121a20}
+.atlas-grid img{display:block;width:100%;aspect-ratio:16/9;object-fit:contain;padding:clamp(.9rem,4vw,3rem);background:#eff0e9}
 .atlas-grid dt{font-weight:700;margin-top:.75rem}
 .atlas-grid dd{margin:.1rem 0 0}
 @media(max-width:760px){.board-layout,.atlas-grid{grid-template-columns:1fr}.board-readout{min-height:8rem}}
 .gallery-stage{pointer-events:none}
 .gallery-strip button{display:block;width:clamp(46px,9vw,84px);padding:2px;border:2px solid transparent;background:transparent;cursor:pointer}
 .gallery-strip button[aria-current]{border-color:#ffd39e}
+.board-turntable{display:grid;place-items:center;aspect-ratio:1;max-width:540px;width:100%;margin:auto;background:radial-gradient(circle,#e1e6d8 0 55%,transparent 56%),repeating-radial-gradient(circle,transparent 0 47px,#516e5b24 48px 49px)}
+.arduino-board{width:80%;border-radius:0;animation:board-spin 28s linear infinite;animation-play-state:paused}
+.arduino-board img{display:block;width:100%;height:auto}
+.board-turntable[data-spinning="true"] .arduino-board{animation-play-state:running}
+.board-turntable[data-spinning="true"]:hover .arduino-board,.board-turntable[data-spinning="true"]:focus-within .arduino-board{animation-play-state:paused}
+.board-toggle{font:inherit;margin-top:1rem;padding:.55rem .85rem;background:#f6f3ea;color:#24453d;border:1px solid #87998d;cursor:pointer}
+.board-credit{font-size:.875rem}
+@keyframes board-spin{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.arduino-board{animation:none}}
