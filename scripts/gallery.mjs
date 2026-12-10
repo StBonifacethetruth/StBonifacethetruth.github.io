@@ -41,9 +41,9 @@ export async function buildGallery(projectRoot, output, escape, intro, lander) {
   ).join("");
   return '<section id="photographs" class="gallery" data-gallery aria-label="Homepage slideshow">' +
     '<div class="gallery-stage" data-stage><img data-photo fetchpriority="high" src="' + first.url + '" alt="' + first.title + '"></div>' +
-    '<div class="hero-intro">' + intro + '</div>' + lander + '<div class="gallery-panel">' +
+    '<div class="hero-intro">' + intro + '</div><img class="starship-flight" data-starship src="starship-cutout.png" alt="SpaceX Starship and Super Heavy" hidden>' + lander + '<div class="gallery-panel">' +
     '<div class="gallery-caption"><div class="gallery-information"><p data-caption>' + first.title + '</p><span data-count>1 / ' + slides.length + '</span></div>' +
-    '<div class="gallery-controls"><button type="button" data-step="-1" hidden>Previous</button><button type="button" data-play hidden>Pause motion</button><button type="button" data-step="1" hidden>Next</button></div></div>' +
+    '<div class="gallery-controls"><button type="button" data-starship-launch hidden>Random launch</button><button type="button" data-step="-1" hidden>Previous</button><button type="button" data-play hidden>Pause motion</button><button type="button" data-step="1" hidden>Next</button></div></div>' +
     '<p class="science-slide-credit" data-science-credit hidden>Source image <a href="https://science.nasa.gov/svs/the-webb-space-telescope-studies-the-cosmic-cliffs-in-ngc-3324-4/">Webb’s Cosmic Cliffs</a> · NASA, ESA, CSA, STScI.</p>' +
-    '<ul class="gallery-strip" aria-label="Choose a photograph">' + strip + '</ul></div></section><script src="gallery.js" defer></script><script type="module" src="ascii-hero.js"></script>';
+    '<ul class="gallery-strip" aria-label="Choose a photograph">' + strip + '</ul><p class="starship-credit">Starship cutout adapted from <a href="https://commons.wikimedia.org/wiki/File:StarshipLaunch.jpg">a photo by Osunpokeh</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.</p><span class="starship-status" data-starship-status role="status"></span></div></section><script src="gallery.js" defer></script><script src="starship.js" defer></script><script type="module" src="ascii-hero.js"></script>';
 }

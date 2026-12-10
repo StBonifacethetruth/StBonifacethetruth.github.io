@@ -136,3 +136,7 @@ h1,h2{font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-weight:600;l
 @media(max-width:700px){.lander-photo{top:52%;right:8vw;width:16vw}}
 @media(prefers-reduced-motion:reduce){.lander-photo{animation:none}}
 .gallery-stage img[data-zine-photo]{filter:saturate(.72) contrast(1.1)}
+.starship-flight{position:absolute;z-index:1;left:0;bottom:0;height:min(16svh,145px);max-width:17vw;width:auto;object-fit:contain;pointer-events:none;filter:drop-shadow(0 3px 6px #0009)}
+.starship-credit{margin:.35rem 0 0;width:fit-content;font-size:.76rem;color:#faedda;text-shadow:0 1px 5px #000;pointer-events:auto}
+.starship-status{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.gallery-panel{z-index:2}
