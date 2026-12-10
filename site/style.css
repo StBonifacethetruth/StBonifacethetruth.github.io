@@ -116,3 +116,4 @@ h1,h2{font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-weight:600;l
 .moon-markers line{stroke:#ffd38c;stroke-width:1.5}
 .moon-markers text{fill:#fff0d7;font:600 14px 'IBM Plex Sans',sans-serif;paint-order:stroke;stroke:#151e26;stroke-width:3;stroke-linejoin:round}
 .moon-credit{color:#dfdbcf;font-size:.9rem}
+.gallery-stage{z-index:-2}

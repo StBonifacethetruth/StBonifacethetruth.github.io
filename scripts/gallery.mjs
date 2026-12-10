@@ -42,5 +42,5 @@ export async function buildGallery(projectRoot, output, escape, intro, lander) {
     '<div class="hero-intro">' + intro + '</div>' + lander + '<div class="gallery-panel">' +
     '<div class="gallery-caption"><div class="gallery-information"><p data-caption>' + first.title + '</p><span data-count>1 / ' + slides.length + '</span></div>' +
     '<div class="gallery-controls"><button type="button" data-step="-1" hidden>Previous</button><button type="button" data-play hidden>Pause motion</button><button type="button" data-step="1" hidden>Next</button></div></div>' +
-    '<ul class="gallery-strip" aria-label="Choose a photograph">' + strip + '</ul></div></section><script src="gallery.js" defer></script>';
+    '<ul class="gallery-strip" aria-label="Choose a photograph">' + strip + '</ul></div></section><script src="gallery.js" defer></script><script type="module" src="ascii-hero.js"></script>';
 }

@@ -1,3 +1,4 @@
+import { build as bundle } from "esbuild";
 import { moonGlobe } from "./moon-globe.mjs";
 import { fieldLab } from "./field-lab.mjs";
 import { landerGraphic, solarSystem } from "./orbital.mjs";
@@ -64,6 +65,15 @@ for(const file of ["style.css","gallery.js","viewer.js","orbital.js","field-lab.
 const save = (path,title,html,scripts) => writeFile(join(output,path),page(path,title,html,scripts));
 await cp(join(root, "site", "orbital"), join(output, "orbital"), { recursive: true });
 await cp(join(root, "site", "planetary-maps"), join(output, "planetary-maps"), { recursive: true });
+await bundle({
+  entryPoints: [join(root, "site", "ascii-hero.js")],
+  outfile: join(output, "ascii-hero.js"),
+  bundle: true,
+  format: "esm",
+  target: "es2022",
+  minify: true
+});
+await cp(join(root, "node_modules", "asciify-engine", "LICENSE"), join(output, "asciify-license.txt"));
 await writeFile(join(output,".nojekyll"),"");
 const homeIntro = heading("MECHANICAL ENGINEERING · UVA","Ashton<br>Kessler","I study mechanical engineering at the University of Virginia. This portfolio collects my CAD work, composite fabrication, and aerospace projects.");
 const gallery = await buildGallery(projectRoot, output, escape, homeIntro, landerGraphic);
