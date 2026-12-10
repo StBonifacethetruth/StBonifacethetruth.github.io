@@ -55,7 +55,6 @@
 body{font-family:"IBM Plex Sans",system-ui,sans-serif}
 h1,h2{font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-weight:600;letter-spacing:-.025em}
 .hero-intro h1{font-weight:700}
-.lander-art{position:absolute;right:clamp(1rem,7vw,8rem);top:clamp(6.5rem,18vh,13rem);width:min(31vw,410px);pointer-events:none;filter:drop-shadow(0 15px 20px #0009)}
 .program-photo{margin:1.25rem 0 1.5rem}
 .program-photo img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;background:#26372d}
 .program-photo figcaption{margin:.4rem 0;color:var(--muted);font-size:.9rem}
@@ -72,7 +71,7 @@ h1,h2{font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-weight:600;l
 .planet-credit a{color:#f8dbab}
 @keyframes planet-spin{to{background-position:calc(-2 * var(--diameter)) 50%}}
 .rotation-paused .planet-sphere{animation-play-state:paused}
-@media(max-width:700px){.lander-art{top:auto;bottom:8.5rem;right:1rem;width:32vw;opacity:.86}.hero-intro .intro>p{max-width:min(32ch,68%)}}
+@media(max-width:700px){.hero-intro .intro>p{max-width:min(32ch,68%)}}
 @media(prefers-reduced-motion:reduce){.planet-sphere{animation:none}}
 .field-lab{padding:clamp(2rem,6vw,5rem) 1.25rem;background:#ebe6d9;color:#202d27}
 .field-lab a{color:#24453d}
@@ -117,3 +116,8 @@ h1,h2{font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-weight:600;l
 .moon-markers text{fill:#fff0d7;font:600 14px 'IBM Plex Sans',sans-serif;paint-order:stroke;stroke:#151e26;stroke-width:3;stroke-linejoin:round}
 .moon-credit{color:#dfdbcf;font-size:.9rem}
 .gallery-stage{z-index:-2}
+.lander-photo{position:absolute;right:clamp(1rem,7vw,8rem);top:clamp(6.5rem,18vh,13rem);width:min(29vw,365px);margin:0;background:#121612;border:1px solid #fff8df55;box-shadow:0 12px 35px #0007}
+.lander-photo img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;object-position:50% 80%}
+.lander-photo figcaption,.science-slide-credit{padding:.4rem .6rem;color:#fff2d6;font-size:.85rem;background:#121612db}
+.science-slide-credit{width:fit-content;margin:.25rem 0;pointer-events:auto}
+@media(max-width:700px){.lander-photo{top:auto;right:1rem;bottom:9rem;width:clamp(104px,28vw,180px)}.lander-photo figcaption{font-size:.7rem;padding:.3rem}}

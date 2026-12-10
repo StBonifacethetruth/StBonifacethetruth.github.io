@@ -1,7 +1,7 @@
 import { build as bundle } from "esbuild";
 import { moonGlobe } from "./moon-globe.mjs";
 import { fieldLab } from "./field-lab.mjs";
-import { landerGraphic, solarSystem } from "./orbital.mjs";
+import { landerPhoto, solarSystem } from "./orbital.mjs";
 import { buildStepPreview } from "./step-preview.mjs";
 import { buildGallery } from "./gallery.mjs";
 import { cp, mkdir, readdir, stat, writeFile } from "node:fs/promises";
@@ -61,7 +61,7 @@ async function walk(folder) {
 }
 
 await mkdir(output,{recursive:true});
-for(const file of ["style.css","gallery.js","viewer.js","orbital.js","field-lab.js","moon-globe.js","arduino-uno-r3.jpg"]) await cp(join(root,"site",file),join(output,file));
+for(const file of ["style.css","gallery.js","viewer.js","orbital.js","field-lab.js","moon-globe.js","arduino-uno-r3.jpg","apollo-16-orion.jpg","webb-cosmic-cliffs-pixelated.png"]) await cp(join(root,"site",file),join(output,file));
 const save = (path,title,html,scripts) => writeFile(join(output,path),page(path,title,html,scripts));
 await cp(join(root, "site", "orbital"), join(output, "orbital"), { recursive: true });
 await cp(join(root, "site", "planetary-maps"), join(output, "planetary-maps"), { recursive: true });
@@ -76,7 +76,7 @@ await bundle({
 await cp(join(root, "node_modules", "asciify-engine", "LICENSE"), join(output, "asciify-license.txt"));
 await writeFile(join(output,".nojekyll"),"");
 const homeIntro = heading("MECHANICAL ENGINEERING · UVA","Ashton<br>Kessler","I study mechanical engineering at the University of Virginia. This portfolio collects my CAD work, composite fabrication, and aerospace projects.");
-const gallery = await buildGallery(projectRoot, output, escape, homeIntro, landerGraphic);
+const gallery = await buildGallery(projectRoot, output, escape, homeIntro, landerPhoto);
 await save("index.html", "Home", (gallery || homeIntro) + solarSystem + fieldLab + moonGlobe);
 const solarPhotos = '<div class="solar-photographs">' +
   '<figure class="solar-lead"><img src="https://images.squarespace-cdn.com/content/v1/68b47fa9eb963138b8984ace/555ea3c5-3881-438f-a3ab-855ed5a6046b/54630556597_2371395800_o.jpg?format=1500w" alt="The Rivanna 3 solar car" fetchpriority="high"><figcaption>Rivanna 3</figcaption></figure>' +

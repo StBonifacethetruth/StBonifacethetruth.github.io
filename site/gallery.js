@@ -3,6 +3,7 @@ const slides = [...gallery.querySelectorAll("[data-image]")];
 const stage = gallery.querySelector("[data-stage]");
 const caption = gallery.querySelector("[data-caption]");
 const count = gallery.querySelector("[data-count]");
+const scienceCredit = gallery.querySelector("[data-science-credit]");
 const toggle = gallery.querySelector("[data-play]");
 const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
 const interval = 6500;
@@ -54,6 +55,7 @@ async function show(index) {
     }
     selected = nextIndex;
     caption.textContent = slide.dataset.image;
+    scienceCredit.hidden = !slide.hasAttribute("data-science-slide");
     count.textContent = (selected + 1) + " / " + slides.length;
     for (const item of slides) {
       if (item === slide) item.setAttribute("aria-current", "true");
