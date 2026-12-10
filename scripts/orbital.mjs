@@ -1,6 +1,6 @@
 export const landerPhoto = `<figure class="lander-photo">
-  <img src="apollo-16-orion.jpg" alt="Apollo 16 lunar module Orion on the Moon, with its dish antenna and gold thermal insulation visible" width="1217" height="1280">
-  <figcaption>Apollo 16 lunar module Orion · <a href="https://images.nasa.gov/details/as16-113-18334">NASA photo</a></figcaption>
+  <img src="apollo-16-orion-cutout.png" alt="Apollo 16 lunar module Orion on the Moon, with its dish antenna and gold thermal insulation visible">
+  <figcaption>Apollo 16 Orion · <a href="https://images.nasa.gov/details/as16-113-18334">NASA photo</a></figcaption>
 </figure>`;
 
 const bodies = [

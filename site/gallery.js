@@ -68,6 +68,7 @@ async function show(index) {
 
 function setPlaying(value) {
   playing = value && !reducedMotion.matches;
+  gallery.dataset.motion = playing ? "playing" : "paused";
   toggle.hidden = reducedMotion.matches;
   toggle.textContent = playing ? "Pause motion" : "Play motion";
   if (playing) restartPan();

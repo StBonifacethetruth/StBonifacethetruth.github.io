@@ -61,7 +61,7 @@ async function walk(folder) {
 }
 
 await mkdir(output,{recursive:true});
-for(const file of ["style.css","gallery.js","viewer.js","orbital.js","field-lab.js","moon-globe.js","arduino-uno-r3.jpg","apollo-16-orion.jpg","webb-cosmic-cliffs-pixelated.png"]) await cp(join(root,"site",file),join(output,file));
+for(const file of ["style.css","gallery.js","viewer.js","orbital.js","field-lab.js","moon-globe.js","arduino-uno-r3.jpg","apollo-16-orion-cutout.png","webb-cosmic-cliffs-pixelated.png"]) await cp(join(root,"site",file),join(output,file));
 const save = (path,title,html,scripts) => writeFile(join(output,path),page(path,title,html,scripts));
 await cp(join(root, "site", "orbital"), join(output, "orbital"), { recursive: true });
 await cp(join(root, "site", "planetary-maps"), join(output, "planetary-maps"), { recursive: true });

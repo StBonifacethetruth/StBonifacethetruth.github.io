@@ -116,8 +116,22 @@ h1,h2{font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-weight:600;l
 .moon-markers text{fill:#fff0d7;font:600 14px 'IBM Plex Sans',sans-serif;paint-order:stroke;stroke:#151e26;stroke-width:3;stroke-linejoin:round}
 .moon-credit{color:#dfdbcf;font-size:.9rem}
 .gallery-stage{z-index:-2}
-.lander-photo{position:absolute;right:clamp(1rem,7vw,8rem);top:clamp(6.5rem,18vh,13rem);width:min(29vw,365px);margin:0;background:#121612;border:1px solid #fff8df55;box-shadow:0 12px 35px #0007}
-.lander-photo img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;object-position:50% 80%}
-.lander-photo figcaption,.science-slide-credit{padding:.4rem .6rem;color:#fff2d6;font-size:.85rem;background:#121612db}
+.science-slide-credit{padding:.4rem .6rem;color:#fff2d6;font-size:.85rem;background:#121612db}
 .science-slide-credit{width:fit-content;margin:.25rem 0;pointer-events:auto}
-@media(max-width:700px){.lander-photo{top:auto;right:1rem;bottom:9rem;width:clamp(104px,28vw,180px)}.lander-photo figcaption{font-size:.7rem;padding:.3rem}}
+.lander-photo{position:absolute;z-index:1;right:8vw;top:clamp(7rem,35svh,21rem);width:min(13vw,145px);margin:0;pointer-events:none;animation:lander-orbit 24s linear infinite}
+.lander-photo img{display:block;width:100%;height:auto;max-height:16svh;object-fit:contain;filter:drop-shadow(0 3px 10px #0008)}
+.lander-photo figcaption{font-size:clamp(.58rem,1vw,.76rem);line-height:1.25;text-align:center;color:#fff5e4;text-shadow:0 1px 5px #000}
+.lander-photo a{pointer-events:auto}
+.gallery[data-motion="paused"] .lander-photo,.lander-photo:focus-within{animation-play-state:paused}
+@keyframes lander-orbit{
+  0%,100%{transform:translate(4vw,0) rotate(4deg)}
+  12.5%{transform:translate(2.8vw,3.2svh) rotate(6deg)}
+  25%{transform:translate(0,4.5svh) rotate(4deg)}
+  37.5%{transform:translate(-2.8vw,3.2svh) rotate(1deg)}
+  50%{transform:translate(-4vw,0) rotate(-4deg)}
+  62.5%{transform:translate(-2.8vw,-3.2svh) rotate(-6deg)}
+  75%{transform:translate(0,-4.5svh) rotate(-4deg)}
+  87.5%{transform:translate(2.8vw,-3.2svh) rotate(0)}
+}
+@media(max-width:700px){.lander-photo{top:52%;right:8vw;width:16vw}}
+@media(prefers-reduced-motion:reduce){.lander-photo{animation:none}}
