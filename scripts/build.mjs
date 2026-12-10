@@ -30,6 +30,7 @@ const routes = [
   ["aerospace.html","Aerospace"],
   ["enterprise.html","Enterprise"],
   ["resume.html","Résumé"],
+  ["interests.html","Interests"],
   ["contact.html","Contact"]
 ];
 const entries = await readdir(projectRoot,{withFileTypes:true});
@@ -127,7 +128,36 @@ const resumeGitHub = upstream
   : "https://raw.githubusercontent.com/StBonifacethetruth/StBonifacethetruth.github.io/main/" + resumeFilename;
 await save("resume.html", "Résumé", heading("ASHTON KESSLER", "Résumé", "Mechanical engineering student at the University of Virginia.") +
   prose("<p>" + anchor(resumeGitHub, "Download Ashton_Kessler_UVA_Resume.docx from GitHub") + "</p>"));
-await save("contact.html","Contact",heading("CONTACT","Get in touch","Engineering, research, and collaboration")+prose(`<p>${anchor("https://www.linkedin.com/in/ashton-kessler-94663b309","LinkedIn")}${includeResume ? " · " + anchor("mailto:ashton.p.kessler@gmail.com","Email") + " · " + anchor("Ashton_Kessler_UVA_Resume.docx","Download résumé"," download") : ""}</p>`));
+const interests = [
+  ["Space exploration", "I’m interested in how spacecraft and lunar missions are designed, from the hardware to the decisions that shape the mission.", "Hobbies/NASA/20250801_140018827_iOS.jpg", "nasa-langley.jpg", "A visitor next to the NASA Langley Research Center sign"],
+  ["Visual art", "I enjoy painting and experimenting with color and composition.", "Hobbies/Art/68192529614__47A4904D-69A5-4EC9-BD9B-4F360AA34B2F.JPG", "landscape-painting.jpg", "Colorful landscape painting beside art supplies"],
+  ["Hiking", "I enjoy getting outdoors and exploring new places on foot.", "Pictures for Website/8385-mountains-1112911_1920.jpg", "mountains.jpg", "Mountain landscape"],
+  ["Languages", "I study languages and have also explored language design through Seifish.", "Hobbies/Languages/Seifish Language/seifish flag.png", "seifish-flag.png", "Flag design for Seifish"]
+];
+const interestDirectory = join(output, "interests");
+await mkdir(interestDirectory, { recursive: true });
+const interestCards = [];
+for (const [title, description, source, filename, alt] of interests) {
+  let photo = "";
+  try {
+    await cp(join(projectRoot, source), join(interestDirectory, filename));
+    photo = '<img src="interests/' + filename + '" alt="' + escape(alt) + '" loading="lazy">';
+  } catch (error) {
+    if (error.code !== "ENOENT") throw error;
+  }
+  interestCards.push('<article class="interest-card">' + photo + '<div><h2>' + escape(title) + '</h2><p>' + escape(description) + '</p></div></article>');
+}
+await save("interests.html", "Interests",
+  heading("ASHTON KESSLER", "Interests", "A few things I like to explore outside class.") +
+  '<div class="interest-grid">' + interestCards.join("") + '</div>');
+const contacts = [
+  anchor("mailto:ashton.p.kessler@gmail.com", "ashton.p.kessler@gmail.com"),
+  anchor("https://github.com/StBonifacethetruth", "GitHub"),
+  anchor("https://www.linkedin.com/in/ashton-kessler-94663b309", "LinkedIn")
+];
+if (includeResume) contacts.push(anchor("Ashton_Kessler_UVA_Resume.docx", "Download résumé", " download"));
+await save("contact.html", "Contact", heading("CONTACT", "Get in touch", "Engineering, research, and collaboration") +
+  prose('<ul class="files">' + contacts.map(link => '<li>' + link + '</li>').join("") + '</ul>'));
 
 const cadFiles = model ? (await walk(model)).filter(file=>supported.has(extname(file).toLowerCase())) : [];
 const models = [];
@@ -173,4 +203,4 @@ for (const [folder,destination] of folderLinks) {
   const items=files.map(file=>upstream?anchor(fileUrl(file),file.slice(folder.length+1)):escape(file.slice(folder.length+1)));
   await save(destination,folder,heading("REPOSITORY DIRECTORY",escape(folder),`${files.length} ${files.length===1?"file":"files"}`)+prose((upstream?`<p>${anchor(folderUrl(folder),"Open directory on GitHub")}</p>`:"")+fileList(items)));
 }
-console.log(`Built ${7 + folderLinks.filter(([folder])=>folder!==model).length} pages and indexed ${models.length} CAD files.`);
+console.log(`Built ${8 + folderLinks.filter(([folder])=>folder!==model).length} pages and indexed ${models.length} CAD files.`);
