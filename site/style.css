@@ -103,3 +103,16 @@ h1,h2{font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-weight:600;l
 @keyframes board-spin{to{transform:rotate(360deg)}}
 @media(prefers-reduced-motion:reduce){.arduino-board{animation:none}}
 .gallery-stage img[data-fit="contain"]{object-fit:contain;padding:clamp(2rem,7svh,5rem) clamp(1rem,4vw,4rem)}
+.arduino-board{box-shadow:none;isolation:auto;mix-blend-mode:multiply}
+.moon-globe{background:#172029;color:#f8eee0;padding:clamp(2rem,6vw,5rem) 1.25rem}
+.moon-globe a{color:#f3cc89}
+.moon-heading{display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem;align-items:center}
+.moon-globe select,.moon-heading button{font:inherit;color:#f8eee0;background:#273643;border:1px solid #74899b;padding:.55rem .75rem}
+.moon-globe select{margin-left:.55rem}
+.moon-view{position:relative;max-width:850px;aspect-ratio:560/400;margin:1rem auto;touch-action:pan-y;cursor:grab;background:radial-gradient(ellipse at center,#263846,#101720 76%)}
+.moon-view:active{cursor:grabbing}
+.moon-view canvas{position:absolute;width:56.43%;height:auto;left:50%;top:50%;transform:translate(-50%,-50%);border-radius:50%}
+.moon-markers{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.moon-markers line{stroke:#ffd38c;stroke-width:1.5}
+.moon-markers text{fill:#fff0d7;font:600 14px 'IBM Plex Sans',sans-serif;paint-order:stroke;stroke:#151e26;stroke-width:3;stroke-linejoin:round}
+.moon-credit{color:#dfdbcf;font-size:.9rem}
