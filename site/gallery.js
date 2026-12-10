@@ -38,6 +38,7 @@ async function show(index) {
     const next = new Image();
     next.src = slide.dataset.src;
     next.alt = slide.dataset.image;
+    if (slide.hasAttribute("data-science-slide")) next.dataset.zinePhoto = "";
     if (slide.dataset.fit) next.dataset.fit = slide.dataset.fit;
     try { await next.decode(); } catch { if (token === requested) schedule(); return; }
     if (token !== requested) return;
@@ -55,7 +56,9 @@ async function show(index) {
     }
     selected = nextIndex;
     caption.textContent = slide.dataset.image;
-    scienceCredit.hidden = !slide.hasAttribute("data-science-slide");
+    const isScienceSlide = slide.hasAttribute("data-science-slide");
+    scienceCredit.hidden = !isScienceSlide;
+    gallery.dispatchEvent(new CustomEvent("gallery:slidechange", { detail: { science: isScienceSlide } }));
     count.textContent = (selected + 1) + " / " + slides.length;
     for (const item of slides) {
       if (item === slide) item.setAttribute("aria-current", "true");

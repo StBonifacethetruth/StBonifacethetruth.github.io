@@ -135,3 +135,4 @@ h1,h2{font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-weight:600;l
 }
 @media(max-width:700px){.lander-photo{top:52%;right:8vw;width:16vw}}
 @media(prefers-reduced-motion:reduce){.lander-photo{animation:none}}
+.gallery-stage img[data-zine-photo]{filter:saturate(.72) contrast(1.1)}

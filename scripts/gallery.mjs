@@ -32,7 +32,7 @@ export async function buildGallery(projectRoot, output, escape, intro, lander) {
     slides.push({ url: "gallery/" + name, title: escape(title || "Photograph " + (index + 1)) });
   }
 
-  slides.push({ url: "webb-cosmic-cliffs-pixelated.png", title: "Cosmic Cliffs, pixelated", science: true });
+  slides.push({ url: "webb-cosmic-cliffs.jpg", title: "Cosmic Cliffs · Zine", science: true });
 
   const [first] = slides;
   const strip = slides.map(({ url, title, science }, index) =>
@@ -44,6 +44,6 @@ export async function buildGallery(projectRoot, output, escape, intro, lander) {
     '<div class="hero-intro">' + intro + '</div>' + lander + '<div class="gallery-panel">' +
     '<div class="gallery-caption"><div class="gallery-information"><p data-caption>' + first.title + '</p><span data-count>1 / ' + slides.length + '</span></div>' +
     '<div class="gallery-controls"><button type="button" data-step="-1" hidden>Previous</button><button type="button" data-play hidden>Pause motion</button><button type="button" data-step="1" hidden>Next</button></div></div>' +
-    '<p class="science-slide-credit" data-science-credit hidden>Pixelated from <a href="https://science.nasa.gov/svs/the-webb-space-telescope-studies-the-cosmic-cliffs-in-ngc-3324-4/">Webb’s Cosmic Cliffs</a> · NASA, ESA, CSA, STScI.</p>' +
+    '<p class="science-slide-credit" data-science-credit hidden>Source image <a href="https://science.nasa.gov/svs/the-webb-space-telescope-studies-the-cosmic-cliffs-in-ngc-3324-4/">Webb’s Cosmic Cliffs</a> · NASA, ESA, CSA, STScI.</p>' +
     '<ul class="gallery-strip" aria-label="Choose a photograph">' + strip + '</ul></div></section><script src="gallery.js" defer></script><script type="module" src="ascii-hero.js"></script>';
 }
