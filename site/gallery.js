@@ -17,7 +17,7 @@ function restartPan() {
   pan?.cancel();
   if (!playing || reducedMotion.matches || document.hidden) return;
   pan = photo.animate(
-    [{ transform: "scale(1)" }, { transform: "scale(1.09) translate(-1%, -1%)" }],
+    [{ transform: "scale(1)" }, { transform: photo.dataset.fit ? "scale(1.025)" : "scale(1.09) translate(-1%, -1%)" }],
     { duration: interval, fill: "forwards", easing: "linear" }
   );
 }
@@ -37,6 +37,7 @@ async function show(index) {
     const next = new Image();
     next.src = slide.dataset.src;
     next.alt = slide.dataset.image;
+    if (slide.dataset.fit) next.dataset.fit = slide.dataset.fit;
     try { await next.decode(); } catch { if (token === requested) schedule(); return; }
     if (token !== requested) return;
     const previous = photo;

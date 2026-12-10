@@ -102,3 +102,4 @@ h1,h2{font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-weight:600;l
 .board-credit{font-size:.875rem}
 @keyframes board-spin{to{transform:rotate(360deg)}}
 @media(prefers-reduced-motion:reduce){.arduino-board{animation:none}}
+.gallery-stage img[data-fit="contain"]{object-fit:contain;padding:clamp(2rem,7svh,5rem) clamp(1rem,4vw,4rem)}
