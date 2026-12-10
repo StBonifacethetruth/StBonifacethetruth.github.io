@@ -41,11 +41,12 @@ const directoryRoutes = folders.filter(folder => folder !== model).map(folder =>
   const route = "folder-" + Buffer.from(folder).toString("hex") + ".html";
   return [route, folder];
 });
+const navigationRobot = '<div class="nav-robot" data-nav-robot aria-hidden="true" hidden><div class="nav-robot-curtain"></div><div class="nav-robot-reach"></div><div class="nav-robot-carriage"><img src="navigation-robot.gif" alt="" width="122" height="129"><span class="nav-robot-jaw"></span></div></div><script src="navigation-robot.js" defer></script>';
 function page(path, title, body, scripts = "") {
   const navigation = [...routes.slice(1), ...directoryRoutes].map(([href,label])=>anchor(href,label,href===path?' aria-current="page"':"")).join("");
   return `<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Ashton Kessler’s mechanical engineering portfolio."><title>${escape(title)} · Ashton Kessler</title><link rel="stylesheet" href="style.css">${scripts}</head>
-<body class="${path === "index.html" && body.includes("data-gallery") ? "home-page" : path === "models.html" ? "models-page" : ""}"><a class="skip" href="#main">Skip to content</a><header><a class="brand" href="index.html">Ashton Kessler</a><nav aria-label="Site navigation">${navigation}</nav></header><main id="main">${body}</main><footer>The Engineering Frontier · University of Virginia</footer></body></html>`;
+<body class="${path === "index.html" && body.includes("data-gallery") ? "home-page" : path === "models.html" ? "models-page" : ""}"><a class="skip" href="#main">Skip to content</a><header><a class="brand" href="index.html">Ashton Kessler</a><nav aria-label="Site navigation">${navigation}</nav></header><main id="main">${body}</main><footer>The Engineering Frontier · University of Virginia <a class="nav-robot-credit" href="https://commons.wikimedia.org/wiki/File:Industrial_robots-transparent.gif">Robot photo: Jo Teichmann</a></footer>${navigationRobot}</body></html>`;
 }
 
 const heading = (caption,title,summary) => `<div class="intro"><div><p class="eyebrow">${caption}</p><h1>${title}</h1></div><p>${summary}</p></div>`;
@@ -62,7 +63,7 @@ async function walk(folder) {
 }
 
 await mkdir(output,{recursive:true});
-for(const file of ["style.css","gallery.js","viewer.js","orbital.js","field-lab.js","arduino-uno-r3.jpg","apollo-16-orion-cutout.png","webb-cosmic-cliffs.jpg","starship.js","starship-cutout.png"]) await cp(join(root,"site",file),join(output,file));
+for(const file of ["style.css","gallery.js","viewer.js","orbital.js","field-lab.js","arduino-uno-r3.jpg","apollo-16-orion-cutout.png","webb-cosmic-cliffs.jpg","starship.js","starship-cutout.png","navigation-robot.js","navigation-robot.gif"]) await cp(join(root,"site",file),join(output,file));
 const save = (path,title,html,scripts) => writeFile(join(output,path),page(path,title,html,scripts));
 await cp(join(root, "site", "orbital"), join(output, "orbital"), { recursive: true });
 await cp(join(root, "site", "planetary-maps"), join(output, "planetary-maps"), { recursive: true });
@@ -129,6 +130,9 @@ const resumeGitHub = upstream
 await save("resume.html", "Résumé", heading("ASHTON KESSLER", "Résumé", "Mechanical engineering student at the University of Virginia.") +
   prose("<p>" + anchor(resumeGitHub, "Download Ashton_Kessler_UVA_Resume.docx from GitHub") + "</p>"));
 const interests = [
+  ["Electronics and robotics", "I enjoy experimenting with Arduino and learning how sensors, code, and mechanisms work together.", "site/arduino-uno-r3.jpg", "arduino-uno.jpg", "Arduino Uno R3 microcontroller board", "https://commons.wikimedia.org/wiki/File:ArduinoUno_R3_Front_450px.jpg", "R.hampl, CC BY-SA 4.0"],
+  ["Music", "I enjoy instrumental music and the teamwork that comes with playing in an ensemble.", "site/fanfare-trumpet.jpg", "fanfare-trumpet.jpg", "Historic brass fanfare trumpet by Adolphe Sax", "https://www.metmuseum.org/art/collection/search/502191", "The Metropolitan Museum of Art"],
+  ["Hydroponics and sustainable agriculture", "I’m interested in how growers manage water, nutrients, and light to grow food in limited space.", "site/station-garden.jpg", "station-garden.jpg", "Kale and lettuce growing aboard the International Space Station", "https://images.nasa.gov/details/iss075e0250227", "NASA"],
   ["Space exploration", "I’m interested in how spacecraft and lunar missions are designed, from the hardware to the decisions that shape the mission.", "Hobbies/NASA/20250801_140018827_iOS.jpg", "nasa-langley.jpg", "A visitor next to the NASA Langley Research Center sign"],
   ["Visual art", "I enjoy painting and experimenting with color and composition.", "Hobbies/Art/68192529614__47A4904D-69A5-4EC9-BD9B-4F360AA34B2F.JPG", "landscape-painting.jpg", "Colorful landscape painting beside art supplies"],
   ["Hiking", "I enjoy getting outdoors and exploring new places on foot.", "site/lands-run-falls.jpg", "lands-run-falls.jpg", "Water cascading through greenery at Lands Run Falls in Shenandoah National Park", "https://npgallery.nps.gov/AssetDetail/1b4731da-155d-451f-67a6-e6e087426aa9"],
@@ -137,7 +141,7 @@ const interests = [
 const interestDirectory = join(output, "interests");
 await mkdir(interestDirectory, { recursive: true });
 const interestCards = [];
-for (const [title, description, source, filename, alt, photoCredit] of interests) {
+for (const [title, description, source, filename, alt, photoCredit, creditLabel] of interests) {
   let photo = "";
   try {
     await cp(join(projectRoot, source), join(interestDirectory, filename));
@@ -145,7 +149,7 @@ for (const [title, description, source, filename, alt, photoCredit] of interests
   } catch (error) {
     if (error.code !== "ENOENT") throw error;
   }
-  interestCards.push('<article class="interest-card">' + photo + '<div><h2>' + escape(title) + '</h2><p>' + escape(description) + '</p>' + (photoCredit ? '<p class="interest-credit">Photo: ' + anchor(photoCredit, "National Park Service") + '</p>' : "") + '</div></article>');
+  interestCards.push('<article class="interest-card">' + photo + '<div><h2>' + escape(title) + '</h2><p>' + escape(description) + '</p>' + (photoCredit ? '<p class="interest-credit">Photo: ' + anchor(photoCredit, creditLabel || "National Park Service") + '</p>' : "") + '</div></article>');
 }
 await save("interests.html", "Interests",
   heading("ASHTON KESSLER", "Interests", "A few things I like to explore outside class.") +

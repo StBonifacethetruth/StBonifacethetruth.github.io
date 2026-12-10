@@ -144,9 +144,20 @@ h1,h2{font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-weight:600;l
 .interest-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(1rem,3vw,2rem)}
 .interest-card{border:1px solid var(--line);background:#eee8d9;overflow:hidden}
 .interest-card img{display:block;width:min(280px,calc(100% - 2rem));aspect-ratio:16/10;object-fit:contain;background:#e4e4d9;margin:1rem auto 0}
-.interest-card:nth-child(3) img{object-fit:cover}
+.interest-card img[src$="lands-run-falls.jpg"]{object-fit:cover}
 .interest-card>div{padding:clamp(1rem,3vw,1.6rem)}
 .interest-card h2{font-size:clamp(1.6rem,3vw,2.25rem);margin:0}
 .interest-card p{margin:.55rem 0 0}
 @media(max-width:650px){.interest-grid{grid-template-columns:1fr}}
 .interest-card .interest-credit{font-size:.85rem;color:var(--muted)}
+.nav-robot{position:fixed;inset:0;z-index:50;overflow:hidden;pointer-events:none;isolation:isolate}
+.nav-robot[hidden]{display:none}
+.nav-robot-curtain{position:absolute;inset:0;transform:translateY(-100%);border-bottom:8px solid #b87840;background:repeating-linear-gradient(0deg,#25312e 0 24px,#2d3936 25px 27px,#1e2926 28px 30px)}
+.nav-robot-reach{position:absolute;top:16px;left:-120px;height:12px;transform:scaleX(0);transform-origin:left center;background:repeating-linear-gradient(90deg,#c89253 0 22px,#744820 23px 27px,#ac713b 28px 31px);border-block:2px solid #56371e}
+.nav-robot.from-right .nav-robot-reach{left:auto;right:-120px;transform-origin:right center}
+.nav-robot-carriage{position:absolute;top:0;left:0;width:0;height:0;z-index:1}
+.nav-robot-carriage img{position:absolute;width:clamp(60px,11vw,110px);height:auto;max-width:none;top:12px;left:0;transform:translateX(-50%);filter:drop-shadow(0 4px 6px #000a)}
+.nav-robot-jaw{position:absolute;left:0;top:0;width:32px;height:16px;transform:translateX(-50%);border:3px solid #ddac72;border-top:0;border-radius:0 0 8px 8px;transition:width .08s ease-out,background .08s ease-out}
+.nav-robot.gripped .nav-robot-jaw{width:17px;background:#ddac72}
+.nav-robot-credit{margin-left:1rem;font-size:.78rem;color:inherit}
+@media(prefers-reduced-motion:reduce){.nav-robot{display:none}}
