@@ -34,11 +34,11 @@ export async function buildGallery(projectRoot, output, escape, intro, lander) {
 
   const [first] = slides;
   const strip = slides.map(({ url, title }, index) =>
-    '<li><a href="' + url + '" aria-label="View ' + title + '" data-image="' + title + '"' + (index >= files.length - 3 && files.length >= 5 ? ' data-fit="contain"' : '') + '' +
-    (index === 0 ? ' aria-current="true"' : '') + '><img loading="lazy" src="' + url + '" alt=""></a></li>'
+    '<li><button type="button" data-src="' + url + '" aria-label="View ' + title + '" data-image="' + title + '"' + (index >= files.length - 3 && files.length >= 5 ? ' data-fit="contain"' : '') + '' +
+    (index === 0 ? ' aria-current="true"' : '') + '><img loading="lazy" src="' + url + '" alt=""></button></li>'
   ).join("");
   return '<section id="photographs" class="gallery" data-gallery aria-label="Homepage slideshow">' +
-    '<a class="gallery-stage" data-original href="' + first.url + '" aria-label="Open the full-size picture"><img data-photo fetchpriority="high" src="' + first.url + '" alt="' + first.title + '"></a>' +
+    '<div class="gallery-stage" data-stage><img data-photo fetchpriority="high" src="' + first.url + '" alt="' + first.title + '"></div>' +
     '<div class="hero-intro">' + intro + '</div>' + lander + '<div class="gallery-panel">' +
     '<div class="gallery-caption"><div class="gallery-information"><p data-caption>' + first.title + '</p><span data-count>1 / ' + slides.length + '</span></div>' +
     '<div class="gallery-controls"><button type="button" data-step="-1" hidden>Previous</button><button type="button" data-play hidden>Pause motion</button><button type="button" data-step="1" hidden>Next</button></div></div>' +

@@ -1,6 +1,6 @@
 const gallery = document.querySelector("[data-gallery]");
 const slides = [...gallery.querySelectorAll("[data-image]")];
-const original = gallery.querySelector("[data-original]");
+const stage = gallery.querySelector("[data-stage]");
 const caption = gallery.querySelector("[data-caption]");
 const count = gallery.querySelector("[data-count]");
 const toggle = gallery.querySelector("[data-play]");
@@ -35,7 +35,7 @@ async function show(index) {
   const slide = slides[nextIndex];
   if (nextIndex !== selected) {
     const next = new Image();
-    next.src = slide.href;
+    next.src = slide.dataset.src;
     next.alt = slide.dataset.image;
     if (slide.dataset.fit) next.dataset.fit = slide.dataset.fit;
     try { await next.decode(); } catch { if (token === requested) schedule(); return; }
@@ -45,8 +45,8 @@ async function show(index) {
     next.setAttribute("data-photo", "");
     previous.removeAttribute("data-photo");
     previous.setAttribute("aria-hidden", "true");
-    original.append(next);
-    original.style.setProperty("--slide-backdrop", slide.dataset.fit ? "url(" + JSON.stringify(slide.href) + ")" : "none");
+    stage.append(next);
+    stage.style.setProperty("--slide-backdrop", slide.dataset.fit ? "url(" + JSON.stringify(slide.dataset.src) + ")" : "none");
     if (playing && !reducedMotion.matches && !document.hidden) {
       next.animate([{ opacity: 0, translate: "0 14%" }, { opacity: 1, translate: "0 0" }], { duration: 780, easing: "cubic-bezier(.22,.7,.22,1)" }).finished
         .then(() => previous.remove(), () => previous.remove());
@@ -54,7 +54,6 @@ async function show(index) {
       previous.remove();
     }
     selected = nextIndex;
-    original.href = slide.href;
     caption.textContent = slide.dataset.image;
     count.textContent = (selected + 1) + " / " + slides.length;
     for (const item of slides) {
@@ -76,9 +75,7 @@ function setPlaying(value) {
 }
 
 for (const [index, slide] of slides.entries()) {
-  slide.addEventListener("click", event => {
-    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-    event.preventDefault();
+  slide.addEventListener("click", () => {
     show(index);
   });
 }
