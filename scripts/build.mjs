@@ -131,13 +131,13 @@ await save("resume.html", "Résumé", heading("ASHTON KESSLER", "Résumé", "Mec
 const interests = [
   ["Space exploration", "I’m interested in how spacecraft and lunar missions are designed, from the hardware to the decisions that shape the mission.", "Hobbies/NASA/20250801_140018827_iOS.jpg", "nasa-langley.jpg", "A visitor next to the NASA Langley Research Center sign"],
   ["Visual art", "I enjoy painting and experimenting with color and composition.", "Hobbies/Art/68192529614__47A4904D-69A5-4EC9-BD9B-4F360AA34B2F.JPG", "landscape-painting.jpg", "Colorful landscape painting beside art supplies"],
-  ["Hiking", "I enjoy getting outdoors and exploring new places on foot.", "Pictures for Website/8385-mountains-1112911_1920.jpg", "mountains.jpg", "Mountain landscape"],
+  ["Hiking", "I enjoy getting outdoors and exploring new places on foot.", "site/lands-run-falls.jpg", "lands-run-falls.jpg", "Water cascading through greenery at Lands Run Falls in Shenandoah National Park", "https://npgallery.nps.gov/AssetDetail/1b4731da-155d-451f-67a6-e6e087426aa9"],
   ["Languages", "I study languages and have also explored language design through Seifish.", "Hobbies/Languages/Seifish Language/seifish flag.png", "seifish-flag.png", "Flag design for Seifish"]
 ];
 const interestDirectory = join(output, "interests");
 await mkdir(interestDirectory, { recursive: true });
 const interestCards = [];
-for (const [title, description, source, filename, alt] of interests) {
+for (const [title, description, source, filename, alt, photoCredit] of interests) {
   let photo = "";
   try {
     await cp(join(projectRoot, source), join(interestDirectory, filename));
@@ -145,7 +145,7 @@ for (const [title, description, source, filename, alt] of interests) {
   } catch (error) {
     if (error.code !== "ENOENT") throw error;
   }
-  interestCards.push('<article class="interest-card">' + photo + '<div><h2>' + escape(title) + '</h2><p>' + escape(description) + '</p></div></article>');
+  interestCards.push('<article class="interest-card">' + photo + '<div><h2>' + escape(title) + '</h2><p>' + escape(description) + '</p>' + (photoCredit ? '<p class="interest-credit">Photo: ' + anchor(photoCredit, "National Park Service") + '</p>' : "") + '</div></article>');
 }
 await save("interests.html", "Interests",
   heading("ASHTON KESSLER", "Interests", "A few things I like to explore outside class.") +
