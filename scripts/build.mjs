@@ -63,7 +63,7 @@ async function walk(folder) {
 }
 
 await mkdir(output,{recursive:true});
-for(const file of ["style.css","gallery.js","viewer.js","orbital.js","field-lab.js","arduino-uno-r3.jpg","apollo-16-orion-cutout.png","webb-cosmic-cliffs.jpg","starship.js","starship-cutout.png","navigation-robot.js","navigation-robot.gif","formula-one.js","formula-one.png","personal-gallery.js"]) await cp(join(root,"site",file),join(output,file));
+for(const file of ["style.css","gallery.js","viewer.js","orbital.js","field-lab.js","arduino-uno-r3.jpg","apollo-16-orion-cutout.png","webb-cosmic-cliffs.jpg","starship.js","starship-cutout.png","navigation-robot.js","navigation-robot.gif","formula-one.js","formula-one.png"]) await cp(join(root,"site",file),join(output,file));
 const save = (path,title,html,scripts) => writeFile(join(output,path),page(path,title,html,scripts));
 await cp(join(root, "site", "orbital"), join(output, "orbital"), { recursive: true });
 await cp(join(root, "site", "planetary-maps"), join(output, "planetary-maps"), { recursive: true });
@@ -155,36 +155,9 @@ for (const [title, description, source, filename, alt, photoCredit, creditLabel]
   }
   interestCards.push('<article class="interest-card">' + photo + '<div><h2>' + escape(title) + '</h2><p>' + escape(description) + '</p>' + (photoCredit ? '<p class="interest-credit">Photo: ' + anchor(photoCredit, creditLabel || "National Park Service") + '</p>' : "") + '</div></article>');
 }
-const photography = [
-  ["Hobbies/NASA/20250731_125902968_iOS.jpg", "campus.jpg", "A lawn and trees seen through a window"],
-  ["Hobbies/NASA/20250801_135746768_iOS.jpg", "aircraft-display.jpg", "An aircraft display at NASA Langley"],
-  ["Hobbies/NASA/20250801_140108764_iOS.jpg", "langley-poster.jpg", "An illustrated Langley poster"],
-  ["Hobbies/Cooking/20250804_133232005_iOS.jpg", "shakshuka.jpg", "Homemade shakshuka"],
-  ["Hobbies/Cat/20251011_140709990_iOS.jpg", "smores.jpg", "Smores relaxing at home"]
-];
-const photoSlides = [];
-for (const [source, filename, caption] of photography) {
-  try {
-    await cp(join(projectRoot, source), join(interestDirectory, filename));
-  } catch (error) {
-    if (error.code !== "ENOENT") throw error;
-    continue;
-  }
-  photoSlides.push(`<figure><img src="interests/${filename}" alt="${escape(caption)}" loading="lazy"><figcaption>${escape(caption)}</figcaption></figure>`);
-}
-const photoGallery = photoSlides.length ? `<section class="personal-gallery" data-personal-gallery aria-labelledby="photography-title">
-  <h2 id="photography-title">Photography</h2>
-  <p>I like taking pictures on trips and at home. Here are a few of my photos from NASA Langley and everyday life.</p>
-  ${photoSlides.join("")}
-  <div class="photo-controls" data-photo-controls hidden>
-    <button type="button" value="-1">Previous photo</button>
-    <output aria-live="polite" aria-label="Photo number"></output>
-    <button type="button" value="1">Next photo</button>
-  </div>
-</section><script src="personal-gallery.js" defer></script>` : "";
 await save("interests.html", "Interests",
   heading("ASHTON KESSLER", "Interests", "A few things I like to explore outside class.") +
-  photoGallery + '<div class="interest-grid">' + interestCards.join("") + '</div>');
+  '<div class="interest-grid">' + interestCards.join("") + '</div>');
 const contacts = [
   anchor("mailto:ashton.p.kessler@gmail.com", "ashton.p.kessler@gmail.com"),
   anchor("https://github.com/StBonifacethetruth", "GitHub"),

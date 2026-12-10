@@ -183,9 +183,3 @@ h1,h2{font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-weight:600;l
 
 .mars-globe{background:#251c18}
 .mars-globe iframe{display:block;width:100%;height:clamp(380px,65vh,720px);border:1px solid #866358;background:#151211}
-.personal-gallery{max-width:750px;margin:0 auto 2rem}
-.personal-gallery figure{margin:1rem 0 .5rem}
-.personal-gallery img{display:block;width:100%;height:clamp(230px,43vw,430px);object-fit:contain;background:#e4e4d9}
-.personal-gallery figcaption{margin-top:.4rem}
-.photo-controls:not([hidden]){display:flex;justify-content:space-between;align-items:center;gap:.5rem;flex-wrap:wrap}
-.photo-controls button{font:inherit;padding:.5rem .7rem;border:1px solid var(--line);background:var(--paper);color:var(--ink);cursor:pointer}
