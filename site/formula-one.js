@@ -1,6 +1,6 @@
 (() => {
   const gallery = document.querySelector("#photographs");
-  const car = gallery.querySelector("[data-f1-car]");
+  const car = document.querySelector("[data-f1-car]");
   const button = gallery.querySelector("[data-f1-drive]");
   const motion = matchMedia("(prefers-reduced-motion: reduce)");
   button.hidden = false;

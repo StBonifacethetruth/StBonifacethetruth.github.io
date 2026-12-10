@@ -162,9 +162,10 @@ h1,h2{font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-weight:600;l
 .nav-robot-credit{margin-left:1rem;font-size:.78rem;color:inherit}
 @media(prefers-reduced-motion:reduce){.nav-robot{display:none}}
 
-.f1-car{position:absolute;z-index:1;left:100%;top:54%;width:clamp(140px,30vw,420px);height:auto;pointer-events:none;filter:drop-shadow(0 5px 4px #0008)}
-.f1-car:not([hidden]){animation:f1-cross 2.2s cubic-bezier(.42,0,.56,1) both}
-@keyframes f1-cross{to{left:0;transform:translateX(-105%)}}
+.f1-track{position:fixed;inset:0;z-index:40;overflow:hidden;pointer-events:none}
+.f1-car{position:absolute;left:0;bottom:22%;width:clamp(160px,33vw,460px);height:auto;scale:-1 1;filter:drop-shadow(0 5px 4px #0008)}
+.f1-car:not([hidden]){animation:f1-cross 2.6s cubic-bezier(.35,0,.62,1) both}
+@keyframes f1-cross{from{transform:translateX(-105%)}to{transform:translateX(100vw)}}
 @media(prefers-reduced-motion:reduce){
-  .f1-car:not([hidden]){animation:none;left:auto;right:1rem}
+  .f1-car:not([hidden]){animation:none;left:1rem}
 }
