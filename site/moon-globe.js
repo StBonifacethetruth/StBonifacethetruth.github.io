@@ -1,17 +1,27 @@
-﻿const canvas = document.querySelector("[data-moon-canvas]");
+import { AmbientLight, DirectionalLight, OrthographicCamera, Scene, Vector3, WebGLRenderer } from "three";
+import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
+
+const canvas = document.querySelector("[data-moon-canvas]");
 const view = canvas.closest(".moon-view");
 const markers = [...view.querySelectorAll("[data-lunar-feature]")];
 const button = document.querySelector("[data-moon-play]");
 const feature = document.querySelector("#moon-feature");
 const status = document.querySelector("[data-moon-status]");
 const reduced = matchMedia("(prefers-reduced-motion: reduce)");
-const context = canvas.getContext("2d");
+
 const radians = Math.PI / 180;
 const latitude = -26 * radians;
-const sinLat = Math.sin(latitude);
-const cosLat = Math.cos(latitude);
-const size = canvas.width;
-const atlas = new Image();
+const radius = 1.271864;
+const extent = 1.32;
+const scene = new Scene();
+const camera = new OrthographicCamera(-extent, extent, extent, -extent, .1, 20);
+const light = new DirectionalLight(0xffffff, 2.1);
+scene.add(new AmbientLight(0xffffff, 1.2), light);
+const facing = new Vector3();
+const point = new Vector3();
+const lightOffset = new Vector3(-1.4, 1.4, 0);
+let renderer;
+let loading = false;
 let longitude = 0;
 let playing = !reduced.matches;
 let previousFrame;
@@ -21,31 +31,24 @@ let ready = false;
 let visible = true;
 
 function renderFrame() {
-  const spin = Math.round(longitude * atlas.width / (2 * Math.PI));
-  for (let i = 0; i < framePixels.length; i++) {
-    const point = framePixels[i];
-    const column = ((point.u + spin) % atlas.width + atlas.width) % atlas.width;
-    const texel = (point.v * atlas.width + column) * 4;
-    for (let c = 0; c < 3; c++) frame.data[point.offset + c] = source[texel + c] * point.light;
-    frame.data[point.offset + 3] = 255;
-  }
-  context.putImageData(frame, 0, 0);
+  camera.position.set(4 * Math.cos(latitude) * Math.sin(longitude), 4 * Math.sin(latitude), 4 * Math.cos(latitude) * Math.cos(longitude));
+  camera.lookAt(0, 0, 0);
+  camera.updateMatrixWorld();
+  facing.copy(camera.position).normalize();
+  light.position.copy(camera.position).add(lightOffset);
+  renderer.render(scene, camera);
   for (const marker of markers) {
     const lat = Number(marker.dataset.lat) * radians;
-    const delta = Number(marker.dataset.lon) * radians - longitude;
-    const cos = Math.cos(lat);
-    const sin = Math.sin(lat);
-    const depth = sin * sinLat + cos * cosLat * Math.cos(delta);
+    const lon = Number(marker.dataset.lon) * radians;
+    point.set(Math.cos(lat) * Math.sin(lon), Math.sin(lat), Math.cos(lat) * Math.cos(lon));
+    const depth = facing.dot(point);
     marker.setAttribute("opacity", Math.max(0, Math.min(1, depth * 12)));
+    point.multiplyScalar(radius).project(camera);
     const line = marker.querySelector("line");
-    line.setAttribute("x2", 280 + 158 * cos * Math.sin(delta));
-    line.setAttribute("y2", 200 - 158 * (sin * cosLat - cos * sinLat * Math.cos(delta)));
+    line.setAttribute("x2", 280 + 158 * point.x);
+    line.setAttribute("y2", 200 - 158 * point.y);
   }
 }
-
-let source;
-let frame;
-const framePixels = [];
 
 function tick(now) {
   if (previousFrame !== undefined && now - previousFrame < 32) {
@@ -73,9 +76,10 @@ document.addEventListener("visibilitychange", updateMotion);
 if ("IntersectionObserver" in window) {
   new IntersectionObserver(([entry]) => {
     visible = entry.isIntersecting;
+    if (visible) loadModel();
     updateMotion();
-  }).observe(view);
-}
+  }, { rootMargin: "120px 0px" }).observe(view);
+} else { loadModel(); }
 
 function turn(delta) {
   if (!ready) return;
@@ -115,35 +119,25 @@ feature.addEventListener("change", () => {
   status.textContent = "Showing " + marker.querySelector("text").textContent + ".";
 });
 
-atlas.addEventListener("load", () => {
-  if (!context) return;
-  const buffer = document.createElement("canvas");
-  buffer.width = atlas.width;
-  buffer.height = atlas.height;
-  const map = buffer.getContext("2d");
-  if (!map) return;
-  map.drawImage(atlas, 0, 0);
-  source = map.getImageData(0, 0, atlas.width, atlas.height).data;
-  frame = context.createImageData(size, size);
-  for (let y = 0; y < size; y++) for (let x = 0; x < size; x++) {
-    const east = 2 * (x + .5) / size - 1;
-    const north = 1 - 2 * (y + .5) / size;
-    const distance = east * east + north * north;
-    if (distance >= 1) continue;
-    const front = Math.sqrt(1 - distance);
-    const lat = Math.asin(north * cosLat + front * sinLat);
-    const lon = Math.atan2(east, front * cosLat - north * sinLat);
-    framePixels.push({
-      u: Math.floor((lon / (2 * Math.PI) + .5) * atlas.width),
-      v: Math.min(atlas.height - 1, Math.floor((.5 - lat / Math.PI) * atlas.height)),
-      offset: (y * size + x) * 4,
-      light: .48 + .52 * Math.max(0, front * .85 - east * .35 + north * .2)
-    });
+async function loadModel() {
+  if (loading) return;
+  loading = true;
+  try {
+    renderer = new WebGLRenderer({ canvas, alpha: true, antialias: true });
+    renderer.setPixelRatio(Math.min(devicePixelRatio, 1.5));
+    renderer.setSize(480, 480, false);
+    const { scene: model } = await new GLTFLoader().loadAsync("orbital/nasa-moon-small.glb");
+    // NASA's zero-longitude meridian faces -Z in the original mesh.
+    model.rotation.y = Math.PI;
+    scene.add(model);
+    ready = true;
+    canvas.hidden = false;
+    view.querySelector(".moon-preview").hidden = true;
+    feature.disabled = false;
+    renderFrame();
+    updateMotion();
+  } catch {
+    renderer?.dispose();
+    status.textContent = "Showing the NASA still preview. The interactive model is unavailable on this device.";
   }
-  ready = true;
-  feature.disabled = false;
-  renderFrame();
-  updateMotion();
-});
-atlas.addEventListener("error", () => { status.textContent = "The Moon texture could not load. The lunar geology map is available above."; });
-atlas.src = "orbital/moon.jpg";
+}

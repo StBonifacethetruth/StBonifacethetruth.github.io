@@ -61,7 +61,7 @@ async function walk(folder) {
 }
 
 await mkdir(output,{recursive:true});
-for(const file of ["style.css","gallery.js","viewer.js","orbital.js","field-lab.js","moon-globe.js","arduino-uno-r3.jpg","apollo-16-orion-cutout.png","webb-cosmic-cliffs.jpg","starship.js","starship-cutout.png"]) await cp(join(root,"site",file),join(output,file));
+for(const file of ["style.css","gallery.js","viewer.js","orbital.js","field-lab.js","arduino-uno-r3.jpg","apollo-16-orion-cutout.png","webb-cosmic-cliffs.jpg","starship.js","starship-cutout.png"]) await cp(join(root,"site",file),join(output,file));
 const save = (path,title,html,scripts) => writeFile(join(output,path),page(path,title,html,scripts));
 await cp(join(root, "site", "orbital"), join(output, "orbital"), { recursive: true });
 await cp(join(root, "site", "planetary-maps"), join(output, "planetary-maps"), { recursive: true });
@@ -74,6 +74,15 @@ await bundle({
   minify: true
 });
 await cp(join(root, "node_modules", "asciify-engine", "LICENSE"), join(output, "asciify-license.txt"));
+await bundle({
+  entryPoints: [join(root, "site", "moon-globe.js")],
+  outfile: join(output, "moon-globe.js"),
+  bundle: true,
+  format: "esm",
+  target: "es2022",
+  minify: true
+});
+await cp(join(root, "node_modules", "three", "LICENSE"), join(output, "three-license.txt"));
 await writeFile(join(output,".nojekyll"),"");
 const homeIntro = heading("MECHANICAL ENGINEERING · UVA","Ashton<br>Kessler","I study mechanical engineering at the University of Virginia. This portfolio collects my CAD work, composite fabrication, and aerospace projects.");
 const gallery = await buildGallery(projectRoot, output, escape, homeIntro, landerPhoto);
