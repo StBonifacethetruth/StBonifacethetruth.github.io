@@ -63,7 +63,7 @@ async function walk(folder) {
 }
 
 await mkdir(output,{recursive:true});
-for(const file of ["style.css","gallery.js","viewer.js","orbital.js","field-lab.js","arduino-uno-r3.jpg","apollo-16-orion-cutout.png","webb-cosmic-cliffs.jpg","starship.js","starship-cutout.png","navigation-robot.js","navigation-robot.gif","formula-one.js","formula-one.png"]) await cp(join(root,"site",file),join(output,file));
+for(const file of ["style.css","gallery.js","viewer.js","orbital.js","field-lab.js","arduino-uno-r3.jpg","apollo-16-orion-cutout.png","webb-cosmic-cliffs.jpg","starship.js","starship-cutout.png","navigation-robot.js","navigation-robot.gif","formula-one.js","formula-one.png","personal-gallery.js"]) await cp(join(root,"site",file),join(output,file));
 const save = (path,title,html,scripts) => writeFile(join(output,path),page(path,title,html,scripts));
 await cp(join(root, "site", "orbital"), join(output, "orbital"), { recursive: true });
 await cp(join(root, "site", "planetary-maps"), join(output, "planetary-maps"), { recursive: true });
@@ -88,7 +88,8 @@ await cp(join(root, "node_modules", "three", "LICENSE"), join(output, "three-lic
 await writeFile(join(output,".nojekyll"),"");
 const homeIntro = heading("MECHANICAL ENGINEERING · UVA","Ashton<br>Kessler","I study mechanical engineering at the University of Virginia. This portfolio collects my CAD work, composite fabrication, and aerospace projects.");
 const gallery = await buildGallery(projectRoot, output, escape, homeIntro, landerPhoto);
-await save("index.html", "Home", (gallery || homeIntro) + solarSystem + fieldLab + moonGlobe);
+const marsGlobe = "<section class=\"moon-globe mars-globe\" aria-labelledby=\"mars-title\"><div class=\"field-lab-inner\"><h2 id=\"mars-title\">Explore Mars</h2><p>Drag to turn the globe and zoom in to explore named features.</p><iframe src=\"https://rkinnett.github.io/mars/\" title=\"Interactive Mars globe by Ryan Kinnett\" loading=\"lazy\" allow=\"fullscreen\"></iframe><p><a href=\"https://rkinnett.github.io/mars/\">Open Mars Explorer by Ryan Kinnett</a></p></div></section>";
+await save("index.html", "Home", (gallery || homeIntro) + solarSystem + fieldLab + moonGlobe + marsGlobe);
 const solarPhotos = '<div class="solar-photographs">' +
   '<figure class="solar-lead"><img src="https://images.squarespace-cdn.com/content/v1/68b47fa9eb963138b8984ace/555ea3c5-3881-438f-a3ab-855ed5a6046b/54630556597_2371395800_o.jpg?format=1500w" alt="The Rivanna 3 solar car" fetchpriority="high"><figcaption>Rivanna 3</figcaption></figure>' +
   '<p class="solar-credit">Photos from <a href="https://solarcaratuva.com/cars-1">Solar Car at UVA’s vehicle archive</a>.</p></div>';
@@ -131,12 +132,15 @@ await save("resume.html", "Résumé", heading("ASHTON KESSLER", "Résumé", "Mec
   prose("<p>" + anchor(resumeGitHub, "Download Ashton_Kessler_UVA_Resume.docx from GitHub") + "</p>"));
 const interests = [
   ["Electronics and robotics", "I enjoy experimenting with Arduino and learning how sensors, code, and mechanisms work together.", "site/arduino-uno-r3.jpg", "arduino-uno.jpg", "Arduino Uno R3 microcontroller board", "https://commons.wikimedia.org/wiki/File:ArduinoUno_R3_Front_450px.jpg", "R.hampl, CC BY-SA 4.0"],
-  ["Music", "I enjoy instrumental music and the teamwork that comes with playing in an ensemble.", "site/fanfare-trumpet.jpg", "fanfare-trumpet.jpg", "Historic brass fanfare trumpet by Adolphe Sax", "https://www.metmuseum.org/art/collection/search/502191", "The Metropolitan Museum of Art"],
+  ["Trumpet and music", "I played trumpet and enjoyed the teamwork of playing in an ensemble. I still enjoy instrumental music.", "site/fanfare-trumpet.jpg", "fanfare-trumpet.jpg", "Historic brass fanfare trumpet by Adolphe Sax", "https://www.metmuseum.org/art/collection/search/502191", "The Metropolitan Museum of Art"],
   ["Hydroponics and sustainable agriculture", "I’m interested in how growers manage water, nutrients, and light to grow food in limited space.", "site/station-garden.jpg", "station-garden.jpg", "Kale and lettuce growing aboard the International Space Station", "https://images.nasa.gov/details/iss075e0250227", "NASA"],
   ["Space exploration", "I’m interested in how spacecraft and lunar missions are designed, from the hardware to the decisions that shape the mission.", "Hobbies/NASA/20250801_140018827_iOS.jpg", "nasa-langley.jpg", "A visitor next to the NASA Langley Research Center sign"],
   ["Visual art", "I enjoy painting and experimenting with color and composition.", "Hobbies/Art/68192529614__47A4904D-69A5-4EC9-BD9B-4F360AA34B2F.JPG", "landscape-painting.jpg", "Colorful landscape painting beside art supplies"],
   ["Hiking", "I enjoy getting outdoors and exploring new places on foot.", "site/lands-run-falls.jpg", "lands-run-falls.jpg", "Water cascading through greenery at Lands Run Falls in Shenandoah National Park", "https://npgallery.nps.gov/AssetDetail/1b4731da-155d-451f-67a6-e6e087426aa9"],
-  ["Languages", "I study languages and have also explored language design through Seifish.", "Hobbies/Languages/Seifish Language/seifish flag.png", "seifish-flag.png", "Flag design for Seifish"]
+  ["Tennis", "I like playing tennis and spending time on court with teammates.", "Hobbies/Tennis/20250519_205227693_iOS.jpg", "tennis-team.jpg", "Tennis team in blue shirts on the bleachers"],
+  ["Cooking", "I enjoy trying new recipes. Shakshuka is one dish I have made.", "Hobbies/Cooking/20250804_133232005_iOS.jpg", "shakshuka.jpg", "Shakshuka in a skillet"],
+  ["Life with Smores", "Meet Smores, my cat and a favorite subject for photos at home.", "Hobbies/Cat/20251011_140709990_iOS.jpg", "smores.jpg", "Smores stretched out on the carpet"],
+  ["Languages", "I know English and study French and German. My French projects have covered the Grand Est and Niger, and I have presented on ocean zones in German. I also work on Seifish, a language project with beginner lessons, poetry, idioms, and proverbs.", "Hobbies/Languages/Seifish Language/seifish flag.png", "seifish-flag.png", "Flag design for Seifish"]
 ];
 const interestDirectory = join(output, "interests");
 await mkdir(interestDirectory, { recursive: true });
@@ -151,9 +155,36 @@ for (const [title, description, source, filename, alt, photoCredit, creditLabel]
   }
   interestCards.push('<article class="interest-card">' + photo + '<div><h2>' + escape(title) + '</h2><p>' + escape(description) + '</p>' + (photoCredit ? '<p class="interest-credit">Photo: ' + anchor(photoCredit, creditLabel || "National Park Service") + '</p>' : "") + '</div></article>');
 }
+const photography = [
+  ["Hobbies/NASA/20250731_125902968_iOS.jpg", "campus.jpg", "A lawn and trees seen through a window"],
+  ["Hobbies/NASA/20250801_135746768_iOS.jpg", "aircraft-display.jpg", "An aircraft display at NASA Langley"],
+  ["Hobbies/NASA/20250801_140108764_iOS.jpg", "langley-poster.jpg", "An illustrated Langley poster"],
+  ["Hobbies/Cooking/20250804_133232005_iOS.jpg", "shakshuka.jpg", "Homemade shakshuka"],
+  ["Hobbies/Cat/20251011_140709990_iOS.jpg", "smores.jpg", "Smores relaxing at home"]
+];
+const photoSlides = [];
+for (const [source, filename, caption] of photography) {
+  try {
+    await cp(join(projectRoot, source), join(interestDirectory, filename));
+  } catch (error) {
+    if (error.code !== "ENOENT") throw error;
+    continue;
+  }
+  photoSlides.push(`<figure><img src="interests/${filename}" alt="${escape(caption)}" loading="lazy"><figcaption>${escape(caption)}</figcaption></figure>`);
+}
+const photoGallery = photoSlides.length ? `<section class="personal-gallery" data-personal-gallery aria-labelledby="photography-title">
+  <h2 id="photography-title">Photography</h2>
+  <p>I like taking pictures on trips and at home. Here are a few of my photos from NASA Langley and everyday life.</p>
+  ${photoSlides.join("")}
+  <div class="photo-controls" data-photo-controls hidden>
+    <button type="button" value="-1">Previous photo</button>
+    <output aria-live="polite" aria-label="Photo number"></output>
+    <button type="button" value="1">Next photo</button>
+  </div>
+</section><script src="personal-gallery.js" defer></script>` : "";
 await save("interests.html", "Interests",
   heading("ASHTON KESSLER", "Interests", "A few things I like to explore outside class.") +
-  '<div class="interest-grid">' + interestCards.join("") + '</div>');
+  photoGallery + '<div class="interest-grid">' + interestCards.join("") + '</div>');
 const contacts = [
   anchor("mailto:ashton.p.kessler@gmail.com", "ashton.p.kessler@gmail.com"),
   anchor("https://github.com/StBonifacethetruth", "GitHub"),
