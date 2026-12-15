@@ -145,7 +145,12 @@ const interests = [
   ["Cooking", "I enjoy trying new recipes. Shakshuka is one dish I have made.", "Hobbies/Cooking/20250804_133232005_iOS.jpg", "shakshuka.jpg", "Shakshuka in a skillet"],
   ["Life with Smores", "Meet Smores, my cat and a favorite subject for photos at home.", "Hobbies/Cat/20251011_140709990_iOS.jpg", "smores.jpg", "Smores stretched out on the carpet"],
   ["French and German", "I’ve explored the Grand Est region and Niger in French and presented the layers of the ocean in German.", "site/languages.svg", "languages.svg", "Bonjour and Guten Tag in overlapping speech bubbles"],
-  ["Creating Seifish", "What would a proverb sound like in a language I made up? I’ve written poetry, idioms and proverbs in Seifish and put together lessons for beginners.", "Hobbies/Languages/Seifish Language/seifish flag.png", "seifish-flag.png", "Flag design for Seifish"]
+  ["Creating Seifish", "What would a proverb sound like in a language I made up? I’ve written poetry, idioms and proverbs in Seifish and put together lessons for beginners.", "Hobbies/Languages/Seifish Language/seifish flag.png", "seifish-flag.png", "Flag design for Seifish"],
+  ["Architecture","I like looking at how buildings take shape. One example from my CAD work is a printable model of the Rotunda.","site/architecture.svg","architecture.svg","A domed rotunda with a columned portico"],
+  ["Origami","I like the moment when a flat sheet of paper starts to look like a bird. A single crease can change the angle of a wing or the tilt of its head.","site/origami.svg","origami.svg","A folded paper crane in shades of red"],
+  ["Marine biology","I’ve explored ocean zones in a German presentation. I’m curious about how animals find food and communicate at depths where sunlight disappears.","site/marine.svg","marine.svg","A jellyfish drifting through deep blue water"],
+  ["Board games","I like weighing a move that helps me now against one that might pay off several turns later. Then someone across the table changes the whole plan.","site/games.svg","games.svg","Two dice and a gold playing piece on a green board"],
+  ["Science fiction","I like imagining the everyday side of space travel. What would a kitchen, a garden, or a neighborhood look like on another planet?","site/fiction.svg","fiction.svg","A ringed planet above a rust-colored landscape"]
 ];
 const interestDirectory = join(output, "interests");
 await mkdir(interestDirectory, { recursive: true });
