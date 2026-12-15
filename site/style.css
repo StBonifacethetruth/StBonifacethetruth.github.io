@@ -183,3 +183,6 @@ h1,h2{font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-weight:600;l
 
 .mars-globe{background:#251c18}
 .mars-globe iframe{display:block;width:100%;height:clamp(380px,65vh,720px);border:1px solid #866358;background:#151211}
+
+.interest-card img:is([src$="architecture.jpg"],[src$="origami.jpg"],[src$="marine.jpg"],[src$="games.jpg"],[src$="fiction.jpg"]){object-fit:cover}
+.interest-card img[src$="marine.jpg"]{object-position:center 30%}

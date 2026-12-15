@@ -146,16 +146,16 @@ const interests = [
   ["Life with Smores", "Meet Smores, my cat and a favorite subject for photos at home.", "Hobbies/Cat/20251011_140709990_iOS.jpg", "smores.jpg", "Smores stretched out on the carpet"],
   ["French and German", "I’ve explored the Grand Est region and Niger in French and presented the layers of the ocean in German.", "site/languages.svg", "languages.svg", "Bonjour and Guten Tag in overlapping speech bubbles"],
   ["Creating Seifish", "What would a proverb sound like in a language I made up? I’ve written poetry, idioms and proverbs in Seifish and put together lessons for beginners.", "Hobbies/Languages/Seifish Language/seifish flag.png", "seifish-flag.png", "Flag design for Seifish"],
-  ["Architecture","I like looking at how buildings take shape. One example from my CAD work is a printable model of the Rotunda.","site/architecture.svg","architecture.svg","A domed rotunda with a columned portico"],
-  ["Origami","I like the moment when a flat sheet of paper starts to look like a bird. A single crease can change the angle of a wing or the tilt of its head.","site/origami.svg","origami.svg","A folded paper crane in shades of red"],
-  ["Marine biology","I’ve explored ocean zones in a German presentation. I’m curious about how animals find food and communicate at depths where sunlight disappears.","site/marine.svg","marine.svg","A jellyfish drifting through deep blue water"],
-  ["Board games","I like weighing a move that helps me now against one that might pay off several turns later. Then someone across the table changes the whole plan.","site/games.svg","games.svg","Two dice and a gold playing piece on a green board"],
-  ["Science fiction","I like imagining the everyday side of space travel. What would a kitchen, a garden, or a neighborhood look like on another planet?","site/fiction.svg","fiction.svg","A ringed planet above a rust-colored landscape"]
+  ["Architecture","I like looking at how buildings take shape. One example from my CAD work is a printable model of the Rotunda.","site/architecture.jpg","architecture.jpg","The Rotunda at the University of Virginia","https://commons.wikimedia.org/wiki/File%3ARotunda_-_University_of_Virginia.jpg","Robert Emerson","BY-SA 3.0"],
+  ["Origami","I like the moment when a flat sheet of paper starts to look like a bird. A single crease can change the angle of a wing or the tilt of its head.","site/origami.jpg","origami.jpg","Two folded paper cranes on a table","https://commons.wikimedia.org/wiki/File%3AOrigami_Paper_Crane.jpg","Nidhin.m3gtr","BY-SA 3.0"],
+  ["Marine biology","I’ve explored ocean zones in a German presentation. I’m curious about how animals find food and communicate at depths where sunlight disappears.","site/marine.jpg","marine.jpg","Pink jellyfish against blue aquarium water","https://commons.wikimedia.org/wiki/File%3AFree_flowing_jellyfish.jpg","J young8","BY 4.0"],
+  ["Board games","I like weighing a move that helps me now against one that might pay off several turns later. Then someone across the table changes the whole plan.","site/games.jpg","games.jpg","A game of Settlers of Catan in progress","https://commons.wikimedia.org/wiki/File%3AA_game_of_Settlers_of_Catan.jpg","Yonghokim","BY-SA 4.0"],
+  ["Science fiction","I like imagining the everyday side of space travel. What would a kitchen, a garden, or a neighborhood look like on another planet?","site/fiction.jpg","fiction.jpg","Shelves of SF Masterworks novels","https://commons.wikimedia.org/wiki/File%3ASF_Masterworks_collection.jpg","Jonie148","BY-SA 4.0"]
 ];
 const interestDirectory = join(output, "interests");
 await mkdir(interestDirectory, { recursive: true });
 const interestCards = [];
-for (const [title, description, source, filename, alt, photoCredit, creditLabel] of interests) {
+for (const [title, description, source, filename, alt, photoCredit, creditLabel, license] of interests) {
   let photo = "";
   try {
     await cp(join(source.startsWith("site/") ? root : projectRoot, source), join(interestDirectory, filename));
@@ -163,7 +163,7 @@ for (const [title, description, source, filename, alt, photoCredit, creditLabel]
   } catch (error) {
     if (error.code !== "ENOENT") throw error;
   }
-  interestCards.push('<article class="interest-card">' + photo + '<div><h2>' + escape(title) + '</h2><p>' + escape(description) + '</p>' + (title === "Visual art" ? anchor("art.html", "Explore my art →") : "") + (title === "Space exploration" ? anchor("aerospace.html#vasts", "Meet my VASTS team →") : "") + (photoCredit ? '<p class="interest-credit">Photo: ' + anchor(photoCredit, creditLabel || "National Park Service") + '</p>' : "") + '</div></article>');
+  interestCards.push('<article class="interest-card">' + photo + '<div><h2>' + escape(title) + '</h2><p>' + escape(description) + '</p>' + (title === "Visual art" ? anchor("art.html", "Explore my art →") : "") + (title === "Space exploration" ? anchor("aerospace.html#vasts", "Meet my VASTS team →") : "") + (photoCredit ? '<p class="interest-credit">Photo: ' + anchor(photoCredit, creditLabel || "National Park Service") + (license ? " · " + anchor("https://creativecommons.org/licenses/" + license.toLowerCase().replace(" ", "/") + "/", "CC " + license) : "") + '</p>' : "") + '</div></article>');
 }
 await save("interests.html", "Interests",
   heading("ASHTON KESSLER", "Interests", "A few things I like to explore outside class.") +
