@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 460" preserveAspectRatio="none">
+<defs>
+ <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#e99282"/><stop offset=".45" stop-color="#ffdfa6"/><stop offset="1" stop-color="#f6b561"/></linearGradient>
+ <filter id="brush"><feTurbulence baseFrequency=".015 .09" numOctaves="3" result="noise"/><feDisplacementMap in="SourceGraphic" in2="noise" scale="13"/></filter>
+ <filter id="grain"><feTurbulence baseFrequency=".45" numOctaves="3" stitchTiles="stitch"/></filter>
+ <g id="tree">
+ <path fill="#12353a" d="M0 370Q110 324 82 218T112 54Q84 145 117 215T68 370"/>
+ <path fill="#265151" d="M107 3Q137 88 205 116L143 107Q165 151 230 175Q157 173 111 147Q66 187 8 184L67 128L18 144Q88 85 107 3"/>
+ <path fill="#153e3f" d="M105 95Q156 171 256 210L161 191Q192 241 246 245Q187 259 104 212Q57 251 -10 244L63 194L4 211Q72 171 105 95"/>
+ <path fill="#568073" d="M107 16Q118 70 169 102L109 77L64 112ZM125 150L206 198L154 179Z"/>
+ </g>
+</defs>
+<rect width="1200" height="460" fill="url(#sky)"/>
+<g filter="url(#brush)">
+<circle cx="849" cy="225" r="49" fill="#fff1bc"/>
+<path fill="#915868" d="M-20 205Q120 141 310 244T730 266Q845 216 930 249T1220 144V400H-20Z"/>
+<path fill="#24636b" d="M-20 257Q152 206 380 271T838 267T1230 248V500H-20Z"/>
+<path fill="#ffcf87" d="M678 284L984 270L810 289L941 294L753 302L856 287Z"/>
+<use href="#tree" transform="translate(170 128) scale(.58)"/>
+<use href="#tree" transform="translate(40 22) scale(.98)"/>
+<use href="#tree" transform="translate(1190 58) scale(-1 .9)"/>
+<use href="#tree" transform="translate(1050 151) scale(-.55 .52)"/>
+<path fill="#f7ebc9" d="M-30 293C240 229 211 414 511 319S821 412 1240 266V490H-30"/>
+<path fill="#328e90" d="M-30 298C240 239 211 424 511 325S821 429 1240 275V490H-30"/>
+<path fill="#9ccbc1" d="M-30 320C240 260 243 480 540 334C360 459 153 303 -30 355"/>
+<path fill="#0e4859" d="M-30 353C185 258 214 469 478 376S924 480 1240 305V490H-30"/>
+<path fill="#fbecd1" d="M-20 410Q168 311 357 431Q111 350 -20 444M460 405C760 257 767 504 1210 334C818 525 721 278 460 405"/>
+<path fill="#1c727c" d="M-30 467C235 343 260 514 539 419S821 531 1240 372V490H-30"/>
+</g>
+<rect width="100%" height="100%" filter="url(#grain)" opacity=".22" style="mix-blend-mode:multiply"/>
+</svg>

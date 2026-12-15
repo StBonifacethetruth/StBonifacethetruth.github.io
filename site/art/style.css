@@ -1,0 +1,20 @@
+main#main{padding-top:0}
+.coast{background:#ffdfae url(coast.svg) center/100% 100% no-repeat;text-align:center;height:clamp(320px,37vw,470px);padding-top:clamp(58px,7vw,90px);color:#103b40}
+.coast h1{font:italic clamp(66px,11vw,160px)/1 Georgia,serif;letter-spacing:-.075em}
+.coast .eyebrow{color:#713527;letter-spacing:.18em}
+.art-intro{display:flex;align-items:center;justify-content:space-between;gap:1rem;margin:clamp(2rem,5vw,5rem) 0}
+.art-intro p{max-width:48ch;margin:0}
+.works{display:grid;grid-template-columns:1.4fr 1fr;gap:4vw;align-items:center}
+.works a{display:block;text-decoration:none}
+.works img{display:block;width:100%;height:auto;max-height:72vh;object-fit:contain;object-position:left}
+.works span{display:flex;align-items:center;gap:1rem;margin-top:.7rem;font:1.55rem Georgia,serif}
+.works small{font:14px var(--mono);color:var(--warm)}
+.works b{margin-left:auto;font-weight:400}
+.works a:hover span{text-decoration:underline}
+dialog{background:#102829;color:ivory;border:none;padding:0;max-width:98vw}
+dialog::backdrop{background:#061618ec}
+dialog img{display:block;max-height:78dvh;max-width:96vw;margin:auto}
+dialog div{display:flex;align-items:center;justify-content:space-between}
+dialog button{background:#102829;color:white;font-size:24px;border:none;width:48px;height:48px;cursor:pointer}
+dialog>button{position:absolute;right:0}
+@media(max-width:720px){.art-intro{display:block}.art-intro p{margin-top:1rem}.works{grid-template-columns:1fr;gap:2.3rem}.coast{background-size:135% 100%}.works img{object-position:center}}

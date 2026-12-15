@@ -1,4 +1,4 @@
-import { build as bundle } from "esbuild";
+﻿import { build as bundle } from "esbuild";
 import { moonGlobe } from "./moon-globe.mjs";
 import { fieldLab } from "./field-lab.mjs";
 import { landerPhoto, solarSystem } from "./orbital.mjs";
@@ -30,7 +30,7 @@ const routes = [
   ["aerospace.html","Aerospace"],
   ["enterprise.html","Enterprise"],
   ["resume.html","Résumé"],
-  ["interests.html","Interests"],
+  ["interests.html","Interests"], ["art.html","Art"],
   ["contact.html","Contact"]
 ];
 const entries = await readdir(projectRoot,{withFileTypes:true});
@@ -114,7 +114,8 @@ const lspaceLogo = await copyAerospaceAsset("Experience/LSPACE_LOGO.png", "LSPAC
 const vastsLogo = await copyAerospaceAsset("Experience/VASTS_LOGO.jpg", "VASTS_LOGO.jpg")
   ? '<img class="program-logo" src="vasts/VASTS_LOGO.jpg" alt="">' : "";
 const lspacePhoto = '<figure class="program-photo"><a href="https://www.lspace.asu.edu/"><img loading="lazy" src="https://static.wixstatic.com/media/39ff4a_99493d54a9fb4e93a13fbd2b56a44d4c~mv2.jpg" alt="Lunar imagery from the L’SPACE Academy website"></a><figcaption>Image from <a href="https://www.lspace.asu.edu/">L’SPACE Academy</a>.</figcaption></figure>';
-const vastsPhoto = '<figure class="program-photo"><a href="https://vsgc.odu.edu/vasts/"><img loading="lazy" src="https://vsgc.odu.edu/wp-content/uploads/2026/08/Screenshot-2026-08-14-143832.jpg" alt="VASTS Summer Academy program photograph"></a><figcaption>Summer Academy imagery from the <a href="https://vsgc.odu.edu/vasts/">Virginia Space Grant Consortium</a>.</figcaption></figure>';
+const vastsPhoto = "<figure class=\"program-photo\"><a href=\"vasts/team.webp\"><img loading=\"lazy\" src=\"vasts/team.webp\" alt=\"VASTS scholars in blue shirts seated behind microphones at a long table\"></a><figcaption>Our team at the VASTS Summer Academy.</figcaption></figure>";
+await cp(join(root,"site","team.webp"), join(output,"vasts","team.webp"));
 await save("aerospace.html","Aerospace",heading("MISSION DESIGN","Aerospace","NASA L’SPACE and Virginia Aerospace Science and Technology Scholars")+prose("<section><div class=\"program-heading\">" + lspaceLogo + "<h2>NASA L’SPACE</h2></div><p>In the Proposal Writing and Evaluation Experience Academy, I worked with an interdisciplinary team on a proposal exploring Whipple shield technology.</p>" + lspacePhoto + "</section><section id=\"vasts\"><div class=\"program-heading\">" + vastsLogo + "<h2>VASTS</h2></div><p>I completed coursework in mission design, rocketry, technical writing, and graphic design, followed by a summer academy at Christopher Newport University and NASA Langley.</p>" + vastsPhoto + vastsPaper + vastsGraphic + "</section>"));
 await cp(join(root, "site", "victory-thread"), join(output, "victory-thread"), { recursive: true });
 const victoryPhotos = '<section class="victory-gallery" aria-labelledby="victory-photos"><h2 id="victory-photos">Poster designs</h2><div class="victory-grid">' +
@@ -130,6 +131,9 @@ const resumeGitHub = upstream
   : "https://raw.githubusercontent.com/StBonifacethetruth/StBonifacethetruth.github.io/main/" + resumeFilename;
 await save("resume.html", "Résumé", heading("ASHTON KESSLER", "Résumé", "Mechanical engineering student at the University of Virginia.") +
   prose("<p>" + anchor(resumeGitHub, "Download Ashton_Kessler_UVA_Resume.docx from GitHub") + "</p>"));
+import { art } from "./art.mjs";
+await cp(join(root,"site","art"), join(output,"art"), {recursive:true});
+await save("art.html","Art",art,'<link rel="stylesheet" href="art/style.css"><script defer src="art/view.js"></script>');
 const interests = [
   ["Electronics and robotics", "I enjoy experimenting with Arduino and learning how sensors, code, and mechanisms work together.", "site/arduino-uno-r3.jpg", "arduino-uno.jpg", "Arduino Uno R3 microcontroller board", "https://commons.wikimedia.org/wiki/File:ArduinoUno_R3_Front_450px.jpg", "R.hampl, CC BY-SA 4.0"],
   ["Trumpet and music", "I played trumpet and enjoyed the teamwork of playing in an ensemble. I still enjoy instrumental music.", "site/fanfare-trumpet.jpg", "fanfare-trumpet.jpg", "Historic brass fanfare trumpet by Adolphe Sax", "https://www.metmuseum.org/art/collection/search/502191", "The Metropolitan Museum of Art"],
@@ -140,7 +144,8 @@ const interests = [
   ["Tennis", "I like playing tennis and spending time on court with teammates.", "Hobbies/Tennis/20250519_205227693_iOS.jpg", "tennis-team.jpg", "Tennis team in blue shirts on the bleachers"],
   ["Cooking", "I enjoy trying new recipes. Shakshuka is one dish I have made.", "Hobbies/Cooking/20250804_133232005_iOS.jpg", "shakshuka.jpg", "Shakshuka in a skillet"],
   ["Life with Smores", "Meet Smores, my cat and a favorite subject for photos at home.", "Hobbies/Cat/20251011_140709990_iOS.jpg", "smores.jpg", "Smores stretched out on the carpet"],
-  ["Languages", "I know English and study French and German. My French projects have covered the Grand Est and Niger, and I have presented on ocean zones in German. I also work on Seifish, a language project with beginner lessons, poetry, idioms, and proverbs.", "Hobbies/Languages/Seifish Language/seifish flag.png", "seifish-flag.png", "Flag design for Seifish"]
+  ["French and German", "I’ve explored the Grand Est region and Niger in French and presented the layers of the ocean in German.", "site/languages.svg", "languages.svg", "Bonjour and Guten Tag in overlapping speech bubbles"],
+  ["Creating Seifish", "What would a proverb sound like in a language I made up? I’ve written poetry, idioms and proverbs in Seifish and put together lessons for beginners.", "Hobbies/Languages/Seifish Language/seifish flag.png", "seifish-flag.png", "Flag design for Seifish"]
 ];
 const interestDirectory = join(output, "interests");
 await mkdir(interestDirectory, { recursive: true });
@@ -148,12 +153,12 @@ const interestCards = [];
 for (const [title, description, source, filename, alt, photoCredit, creditLabel] of interests) {
   let photo = "";
   try {
-    await cp(join(projectRoot, source), join(interestDirectory, filename));
+    await cp(join(source.startsWith("site/") ? root : projectRoot, source), join(interestDirectory, filename));
     photo = '<img src="interests/' + filename + '" alt="' + escape(alt) + '" loading="lazy">';
   } catch (error) {
     if (error.code !== "ENOENT") throw error;
   }
-  interestCards.push('<article class="interest-card">' + photo + '<div><h2>' + escape(title) + '</h2><p>' + escape(description) + '</p>' + (photoCredit ? '<p class="interest-credit">Photo: ' + anchor(photoCredit, creditLabel || "National Park Service") + '</p>' : "") + '</div></article>');
+  interestCards.push('<article class="interest-card">' + photo + '<div><h2>' + escape(title) + '</h2><p>' + escape(description) + '</p>' + (title === "Visual art" ? anchor("art.html", "Explore my art →") : "") + (title === "Space exploration" ? anchor("aerospace.html#vasts", "Meet my VASTS team →") : "") + (photoCredit ? '<p class="interest-credit">Photo: ' + anchor(photoCredit, creditLabel || "National Park Service") + '</p>' : "") + '</div></article>');
 }
 await save("interests.html", "Interests",
   heading("ASHTON KESSLER", "Interests", "A few things I like to explore outside class.") +
@@ -212,3 +217,4 @@ for (const [folder,destination] of folderLinks) {
   await save(destination,folder,heading("REPOSITORY DIRECTORY",escape(folder),`${files.length} ${files.length===1?"file":"files"}`)+prose((upstream?`<p>${anchor(folderUrl(folder),"Open directory on GitHub")}</p>`:"")+fileList(items)));
 }
 console.log(`Built ${8 + folderLinks.filter(([folder])=>folder!==model).length} pages and indexed ${models.length} CAD files.`);
+
