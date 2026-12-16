@@ -209,4 +209,11 @@ canvas.addEventListener("keydown",event=>{
 document.querySelector("[data-reset]").addEventListener("click",()=>{pitch=-.32;yaw=.48;draw();});
 picker.addEventListener("change",load);
 new ResizeObserver(draw).observe(canvas);
-load();
+if("IntersectionObserver" in window){
+ const observer=new IntersectionObserver(([entry])=>{
+  if(!entry.isIntersecting)return;
+  observer.disconnect();
+  if(!requested)load();
+ },{rootMargin:"180px"});
+ observer.observe(canvas);
+}else load();

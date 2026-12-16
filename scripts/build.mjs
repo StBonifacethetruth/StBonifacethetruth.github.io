@@ -1,4 +1,5 @@
-﻿import { build as bundle } from "esbuild";
+﻿import { landing, station, switches } from "./stations.mjs";
+import { build as bundle } from "esbuild";
 import { moonGlobe } from "./moon-globe.mjs";
 import { fieldLab } from "./field-lab.mjs";
 import { landerPhoto, solarSystem } from "./orbital.mjs";
@@ -45,8 +46,8 @@ const navigationRobot = '<div class="nav-robot" data-nav-robot aria-hidden="true
 function page(path, title, body, scripts = "") {
   const navigation = [...routes.slice(1), ...directoryRoutes].map(([href,label])=>anchor(href,label,href===path?' aria-current="page"':"")).join("");
   return `<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Ashton Kessler’s mechanical engineering portfolio."><title>${escape(title)} · Ashton Kessler</title><link rel="stylesheet" href="style.css">${scripts}</head>
-<body class="${path === "index.html" && body.includes("data-gallery") ? "home-page" : path === "models.html" ? "models-page" : ""}"><a class="skip" href="#main">Skip to content</a><header><a class="brand" href="index.html">Ashton Kessler</a><nav aria-label="Site navigation">${navigation}</nav></header><main id="main">${body}</main><footer>The Engineering Frontier · University of Virginia <a class="nav-robot-credit" href="https://commons.wikimedia.org/wiki/File:Industrial_robots-transparent.gif">Robot photo: Jo Teichmann</a></footer>${navigationRobot}</body></html>`;
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Ashton Kessler’s mechanical engineering portfolio."><title>${escape(title)} · Ashton Kessler</title><link rel="stylesheet" href="style.css">${scripts}<link rel="stylesheet" href="station.css"><script type="module" src="station.js"></script></head>
+<body class="${path === "index.html" && body.includes("data-gallery") ? "home-page" : path === "models.html" ? "models-page" : ""}"><a class="skip" href="#main">Skip to content</a><header><a class="brand" href="index.html">Ashton Kessler</a><nav aria-label="Site navigation">${navigation}</nav>${switches}</header><main id="main">${body}</main><footer>The Engineering Frontier · University of Virginia <a class="nav-robot-credit" href="https://commons.wikimedia.org/wiki/File:Industrial_robots-transparent.gif">Robot photo: Jo Teichmann</a></footer>${navigationRobot}</body></html>`;
 }
 
 const heading = (caption,title,summary) => `<div class="intro"><div><p class="eyebrow">${caption}</p><h1>${title}</h1></div><p>${summary}</p></div>`;
@@ -76,24 +77,20 @@ await bundle({
   minify: true
 });
 await cp(join(root, "node_modules", "asciify-engine", "LICENSE"), join(output, "asciify-license.txt"));
-await bundle({
-  entryPoints: [join(root, "site", "moon-globe.js")],
-  outfile: join(output, "moon-globe.js"),
-  bundle: true,
-  format: "esm",
-  target: "es2022",
-  minify: true
-});
+
 await cp(join(root, "node_modules", "three", "LICENSE"), join(output, "three-license.txt"));
 await writeFile(join(output,".nojekyll"),"");
+await cp(join(root,"site","station.css"),join(output,"station.css"));
+await bundle({entryPoints:[join(root,"site","station.js"),join(root,"site","moon-globe.js")],outdir:output,bundle:true,splitting:true,format:"esm",target:"es2022",minify:true});
+await cp(join(root,"site","assets"),join(output,"assets"),{recursive:true});
 const homeIntro = heading("MECHANICAL ENGINEERING · UVA","Ashton<br>Kessler","I study mechanical engineering at the University of Virginia. This portfolio collects my CAD work, composite fabrication, and aerospace projects.");
-const gallery = await buildGallery(projectRoot, output, escape, homeIntro, landerPhoto);
+const gallery = await buildGallery(projectRoot, output, escape, homeIntro.replace("<h1>","<h2>").replace("</h1>","</h2>"), landerPhoto);
 const marsGlobe = "<section class=\"moon-globe mars-globe\" aria-labelledby=\"mars-title\"><div class=\"field-lab-inner\"><h2 id=\"mars-title\">Explore Mars</h2><p>Drag to turn the globe and zoom in to explore named features.</p><iframe src=\"https://rkinnett.github.io/mars/\" title=\"Interactive Mars globe by Ryan Kinnett\" loading=\"lazy\" allow=\"fullscreen\"></iframe><p><a href=\"https://rkinnett.github.io/mars/\">Open Mars Explorer by Ryan Kinnett</a></p></div></section>";
-await save("index.html", "Home", (gallery || homeIntro) + solarSystem + fieldLab + moonGlobe + marsGlobe);
+await save("index.html", "Home", landing + (gallery || "") + solarSystem + fieldLab + moonGlobe + marsGlobe);
 const solarPhotos = '<div class="solar-photographs">' +
   '<figure class="solar-lead"><img src="https://images.squarespace-cdn.com/content/v1/68b47fa9eb963138b8984ace/555ea3c5-3881-438f-a3ab-855ed5a6046b/54630556597_2371395800_o.jpg?format=1500w" alt="The Rivanna 3 solar car" fetchpriority="high"><figcaption>Rivanna 3</figcaption></figure>' +
   '<p class="solar-credit">Photos from <a href="https://solarcaratuva.com/cars-1">Solar Car at UVA’s vehicle archive</a>.</p></div>';
-await save("solar-car.html","Solar car",heading("DESIGN &amp; FABRICATION","UVA Solar Car","Aerobodies and Composites Team")+solarPhotos+prose("<p>I model parts in Onshape and help turn those designs into physical prototypes. In the shop, I work on carbon-fiber wet layups, adhesive bonding, repairs, and assembly.</p><p>The team has given me a chance to see how CAD decisions carry through to the layup and the finished part.</p>"));
+await save("solar-car.html","Solar car",heading("DESIGN &amp; FABRICATION","UVA Solar Car","Aerobodies and Composites Team")+station("solar")+solarPhotos+prose("<p>I model parts in Onshape and help turn those designs into physical prototypes. In the shop, I work on carbon-fiber wet layups, adhesive bonding, repairs, and assembly.</p><p>The team has given me a chance to see how CAD decisions carry through to the layup and the finished part.</p>"));
 async function copyAerospaceAsset(source, name) {
   const directory = join(output, "vasts");
   await mkdir(directory, { recursive: true });
@@ -116,7 +113,7 @@ const vastsLogo = await copyAerospaceAsset("Experience/VASTS_LOGO.jpg", "VASTS_L
 const lspacePhoto = '<figure class="program-photo"><a href="https://www.lspace.asu.edu/"><img loading="lazy" src="https://static.wixstatic.com/media/39ff4a_99493d54a9fb4e93a13fbd2b56a44d4c~mv2.jpg" alt="Lunar imagery from the L’SPACE Academy website"></a><figcaption>Image from <a href="https://www.lspace.asu.edu/">L’SPACE Academy</a>.</figcaption></figure>';
 const vastsPhoto = "<figure class=\"program-photo\"><a href=\"vasts/team.webp\"><img loading=\"lazy\" src=\"vasts/team.webp\" alt=\"VASTS scholars in blue shirts seated behind microphones at a long table\"></a><figcaption>Our team at the VASTS Summer Academy.</figcaption></figure>";
 await cp(join(root,"site","team.webp"), join(output,"vasts","team.webp"));
-await save("aerospace.html","Aerospace",heading("MISSION DESIGN","Aerospace","NASA L’SPACE and Virginia Aerospace Science and Technology Scholars")+prose("<section><div class=\"program-heading\">" + lspaceLogo + "<h2>NASA L’SPACE</h2></div><p>In the Proposal Writing and Evaluation Experience Academy, I worked with an interdisciplinary team on a proposal exploring Whipple shield technology.</p>" + lspacePhoto + "</section><section id=\"vasts\"><div class=\"program-heading\">" + vastsLogo + "<h2>VASTS</h2></div><p>I completed coursework in mission design, rocketry, technical writing, and graphic design, followed by a summer academy at Christopher Newport University and NASA Langley.</p>" + vastsPhoto + vastsPaper + vastsGraphic + "</section>"));
+await save("aerospace.html","Aerospace",heading("MISSION DESIGN","Aerospace","NASA L’SPACE and Virginia Aerospace Science and Technology Scholars")+prose("<section><div class=\"program-heading\">" + lspaceLogo + "<h2>NASA L’SPACE</h2></div><p>In the Proposal Writing and Evaluation Experience Academy, I worked with an interdisciplinary team on a proposal exploring Whipple shield technology.</p>" + station("lunar") + lspacePhoto + "</section><section id=\"vasts\"><div class=\"program-heading\">" + vastsLogo + "<h2>VASTS</h2></div><p>I completed coursework in mission design, rocketry, technical writing, and graphic design, followed by a summer academy at Christopher Newport University and NASA Langley.</p>" + vastsPhoto + vastsPaper + vastsGraphic + "</section>"));
 await cp(join(root, "site", "victory-thread"), join(output, "victory-thread"), { recursive: true });
 const victoryPhotos = '<section class="victory-gallery" aria-labelledby="victory-photos"><h2 id="victory-photos">Poster designs</h2><div class="victory-grid">' +
   '<figure><a href="https://www.instagram.com/p/DV9ja7QCQ5v/"><img src="victory-thread/yorktown-monument.jpg" alt="Yorktown monument poster from Victory Thread Co."></a><figcaption><a href="https://www.instagram.com/p/DV9ja7QCQ5v/">Yorktown monument poster</a></figcaption></figure>' +
@@ -213,7 +210,7 @@ for (const file of cadFiles) {
 const previews = models.filter(item=>item.previewUrl);
 const viewer = previews.length ? `<section class="viewer" aria-label="Interactive model viewer"><div class="viewer-toolbar"><label for="model-choice">Preview a mesh</label> <select id="model-choice">${previews.map(item=>`<option value="${escape(item.previewUrl)}" data-format="${escape(item.previewFormat)}">${escape(item.file)}</option>`).join("")}</select><button type="button" data-reset>Reset view</button></div><canvas tabindex="0" aria-label="3D mesh preview. Drag, or use the arrow keys to rotate."></canvas><p data-view-status role="status">Drag the model or use the arrow keys to rotate.</p></section>` : "";
 const listing = models.length ? fileList(models.map(item=>`${escape(item.file)} ${item.url?anchor(item.url,"Download"," download"):""} ${upstream?anchor(fileUrl(item.file),"View on GitHub"):""}`)) : "<p>CAD files will appear here when a Model directory is present in the project checkout.</p>";
-await save("models.html","Models",heading("CAD LIBRARY","Models","Browse CAD source files. STEP, 3MF, STL, and OBJ meshes can be rotated in the browser when available.")+viewer+prose(listing+(model&&upstream?`<p>${anchor(folderUrl(model),"Open the Model directory on GitHub")}</p>`:"")),previews.length?'<script src="viewer.js" defer></script>':"");
+await save("models.html","Models",heading("CAD LIBRARY","Models","Browse CAD source files. STEP, 3MF, STL, and OBJ meshes can be rotated in the browser when available.")+station("arm")+viewer+prose(listing+(model&&upstream?`<p>${anchor(folderUrl(model),"Open the Model directory on GitHub")}</p>`:"")),previews.length?'<script src="viewer.js" defer></script>':"");
 
 for (const [folder,destination] of folderLinks) {
   if(folder===model) continue;
@@ -221,5 +218,5 @@ for (const [folder,destination] of folderLinks) {
   const items=files.map(file=>upstream?anchor(fileUrl(file),file.slice(folder.length+1)):escape(file.slice(folder.length+1)));
   await save(destination,folder,heading("REPOSITORY DIRECTORY",escape(folder),`${files.length} ${files.length===1?"file":"files"}`)+prose((upstream?`<p>${anchor(folderUrl(folder),"Open directory on GitHub")}</p>`:"")+fileList(items)));
 }
-console.log(`Built ${8 + folderLinks.filter(([folder])=>folder!==model).length} pages and indexed ${models.length} CAD files.`);
+console.log(`Built ${routes.length + folderLinks.filter(([folder])=>folder!==model).length} pages and indexed ${models.length} CAD files.`);
 

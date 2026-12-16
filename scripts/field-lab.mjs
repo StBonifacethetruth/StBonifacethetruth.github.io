@@ -38,4 +38,4 @@ export const fieldLab = `<section class="field-lab" aria-labelledby="arduino-tit
         <p><a href="https://pubs.usgs.gov/sim/3292/">View the full map and legend at USGS</a> · Tanaka and others (2014)</p></article>
     </div>
   </div>
-</section><script src="field-lab.js" defer></script>`;
+</section><script type="module" src="field-lab.js" defer></script>`;

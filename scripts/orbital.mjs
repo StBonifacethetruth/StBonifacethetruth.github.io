@@ -16,4 +16,4 @@ export const solarSystem = `<section class="solar-system" aria-labelledby="solar
 <p>Surface textures rotate from west to east on most planets. Venus and Uranus turn in the opposite direction in this display. Sizes, spacing, and speeds are illustrative.</p>
 <ul class="planet-deck">${bodies.map(([name, texture, size, duration]) => `<li class="planet-card planet-${texture}"><span class="planet-sphere" aria-hidden="true" style="--diameter:${size}px;--period:${duration}s;--texture:url('orbital/${texture}.jpg')"></span><span>${name}</span></li>`).join("")}</ul>
 <p class="planet-credit">Textures by <a href="https://www.solarsystemscope.com/textures/">Solar System Scope</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Textures mapped onto animated spheres.</p>
-</section><script src="orbital.js" defer></script>`;
+</section><script type="module" src="orbital.js" defer></script>`;
